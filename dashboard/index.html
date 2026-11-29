@@ -94,6 +94,12 @@ canvas { width:100% !important; touch-action:pan-y; }
   <div class="tab" data-tab="national">🗺️ 전국 현황</div>
 </div>
 
+<div id="basisNotice" style="margin:12px 16px 0;padding:10px 14px;background:#1e2330;border-left:3px solid #f59e0b;border-radius:8px;font-size:11px;line-height:1.7;color:#cbd5e1;">
+  <b style="color:#fbbf24;">📢 데이터 안내</b><br>
+  2026년 9월부터 오픈업 데이터의 집계 방식이 변경되어, 8월까지의 매출과 9월 이후 매출 사이에 차이가 발생했습니다.
+  9월 이후 값은 8월 이하 값과 직접 비교하거나 증감률을 해석할 때 유의해 주시기 바랍니다.
+</div>
+
 <div class="filter-bar" id="filterBar">
   <div class="filter-label">지역 필터 <span style="text-transform:none;letter-spacing:0;color:#3b82f6;margin-left:6px;">여러 지역을 눌러 비교</span></div>
   <div class="btn-scroll" id="regionBtns">
@@ -121,7 +127,7 @@ canvas { width:100% !important; touch-action:pan-y; }
     <div class="chart-card">
       <span class="chart-title">월별 매출 추적</span>
       <span class="chart-subtitle" id="lineSubtitle">실선: 월별 매출</span>
-      <div style="font-size:9px;color:#64748b;margin:2px 0 6px;">※ 9월(점선 구간)은 오픈업 현재 기준 단면 데이터로, 전월 비교에서 제외했습니다</div>
+      <div style="font-size:9px;color:#64748b;margin:2px 0 6px;">※ 9~10월은 집계 방식 변경 후 데이터로, 8월 이하와 전월 비교에서 제외했습니다</div>
       <div class="chart-legend" id="lineLegend"></div>
       <canvas id="lineChart"></canvas>
     </div>
@@ -195,7 +201,7 @@ canvas { width:100% !important; touch-action:pan-y; }
       <span class="chart-title">월별 매출 추이 비교</span>
       <span class="chart-subtitle" id="cmpLineSubtitle">실선: 26년 | 점선: 25년 동월</span>
       <div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 6px;" id="cmpLineLegend"></div>
-      <div id="cmpBasisNote" style="font-size:9px;color:#64748b;margin-bottom:8px;">※ 26년 9~10월(점선 구간)은 오픈업 현재 기준 단면 데이터로, 25년 동월 비교·증감률·누적에서는 제외했습니다</div>
+      <div id="cmpBasisNote" style="font-size:9px;color:#64748b;margin-bottom:8px;">※ 26년 9~10월은 집계 방식 변경 후 데이터로, 25년 동월 비교·증감률·누적에서는 제외했습니다</div>
       <canvas id="cmpLineChart" style="max-height:260px;width:100%!important;touch-action:pan-y;"></canvas>
     </div>
 
@@ -553,8 +559,7 @@ function buildLineDatasets(){
     return [
       { label:r, data:buildSeries(r), borderColor:palette[i], backgroundColor:palette[i]+'18',
         borderWidth:isAll?1.5:2, pointRadius:isAll?2:(activeRegions.size>3?3:4), pointHoverRadius:5, tension:0.4,
-        hidden:!isActive, fill:isSingle, _region:r, _role:'line',
-        segment:{borderDash:c=>NO_COMPARE.has(getDataMonths()[c.p1DataIndex])?[3,4]:undefined} },
+        hidden:!isActive, fill:isSingle, _region:r, _role:'line' },
       { label:`${r} 평균(${mean})`, data:Array(getMonthLabels().length).fill(mean),
         borderColor:palette[i], backgroundColor:'transparent', borderWidth:1.2, borderDash:[5,4],
         pointRadius:0, tension:0, hidden:isSingle?!isActive:true, _region:r, _role:'avg' }
@@ -1144,7 +1149,6 @@ function buildCmpLineChart(){
     if(cmpYears.has(26)) ds.push({
       label: r+' 26년',
       data: cmpLineIdx().map(i=>data26[r][i]),
-      segment:{borderDash:c=>cmpLineIdx()[c.p1DataIndex]>=8?[3,4]:undefined},
       borderColor: col,
       backgroundColor: col+'26',
       borderWidth: 3.5,
