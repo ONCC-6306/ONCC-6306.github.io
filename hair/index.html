@@ -12,11 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#090909;--surface:rgba(255,255,255,0.04);--surface-solid:#111111;--text:#F4F4F2;--text-sub:#888888;--line:rgba(255,255,255,0.12);--line-faint:rgba(255,255,255,0.05);
---accent:#0096FF;--accent-text:#0096FF;--on-accent:#090909;--accent-tint:rgba(0,150,255,0.10);--green:#006400;--green-text:#3FB950;color-scheme:dark}
+--accent:#0096FF;--accent-text:#0096FF;--on-accent:#090909;--accent-tint:rgba(0,150,255,0.10);--green:#006400;--green-text:#3FB950;--ghost-line:rgba(255,255,255,0.3);color-scheme:dark}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#FFFFFF;--surface:#F4F4F2;--surface-solid:#F4F4F2;--text:#090909;--text-sub:#5C5C5C;--line:rgba(9,9,9,0.12);--line-faint:rgba(9,9,9,0.05);
---accent-text:#0077D9;--accent-tint:rgba(0,150,255,0.10);--green-text:#006400;color-scheme:light}}
+--accent-text:#0077D9;--accent-tint:rgba(0,150,255,0.10);--green-text:#006400;--ghost-line:rgba(9,9,9,0.3);color-scheme:light}}
 :root[data-theme="light"]{--bg:#FFFFFF;--surface:#F4F4F2;--surface-solid:#F4F4F2;--text:#090909;--text-sub:#5C5C5C;--line:rgba(9,9,9,0.12);--line-faint:rgba(9,9,9,0.05);
---accent-text:#0077D9;--accent-tint:rgba(0,150,255,0.10);--green-text:#006400;color-scheme:light}
+--accent-text:#0077D9;--accent-tint:rgba(0,150,255,0.10);--green-text:#006400;--ghost-line:rgba(9,9,9,0.3);color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--text);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:14px;line-height:1.6;font-weight:400}
 .wrapx{max-width:1200px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));position:relative}
@@ -75,7 +75,9 @@ details{margin-top:24px;color:var(--text-sub);font-size:12px;max-width:80ch}
 .cta{margin-top:56px;padding:36px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
 .cta h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:44px;line-height:1;margin:0}.cta h3 .b{color:var(--accent)}
 .cta p{margin:6px 0 0;color:var(--text-sub)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:6px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:13px 26px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--ghost-line)}
 footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--text-sub);font-size:12px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer a{color:var(--text-sub)}
 @media (max-width:640px){.tabs{grid-template-columns:1fr}.bgword{font-size:120px}.cta h3{font-size:36px}}
@@ -132,7 +134,7 @@ footer a{color:var(--text-sub)}
 <p>'최신 우선' 원칙: 브랜드별로 가장 최근 공시를 25, 그 직전 값을 24로 둡니다. 2026 정보공개서(2025사업연도)가 있으면 2025사업연도 vs 2024사업연도이고, 2025 정보공개서(2024사업연도)가 최신이면 2024사업연도 vs 2023사업연도입니다. 브랜드마다 기준 연도가 달라 비고에 적었습니다. 재무는 최신 공시의 가맹본부 법인 값이라 한 법인이 여러 브랜드를 운영하면 법인 전체 수치입니다. 업종 평균은 헤어가 아닌 '서비스 > 이미용' 전체 평균입니다. 광고·판촉비, 인테리어 비용, 계약기간은 이 화면에 포함하지 않았습니다.</p></details>
 
 <section class="cta"><div><h3>Data <span class="b">Consulting</span></h3><p>정보공개서 숫자를 우리 살롱의 기준으로 바꾸고 싶다면 ONCC와 상의하세요.</p></div>
-<a class="btn" href="https://oncc.kr/contact">상담 문의</a></section>
+<div class="btns"><a class="btn" href="https://forms.gle/1etvnu1QBxgdFWKr8" target="_blank" rel="noopener">상담 문의</a><a class="btn ghost" href="https://www.instagram.com/oncc_official/" target="_blank" rel="noopener">인스타그램</a></div></section>
 <footer><span class="logo foot" role="img" aria-label="ONCC"></span><span>출처: 공정거래위원회 가맹사업정보제공시스템 · © 2026 ONCC · o_n_c_c@naver.com · <a href="https://www.instagram.com/oncc_official/">@oncc_official</a></span></footer>
 </div>
 <script src="data.js"></script>
