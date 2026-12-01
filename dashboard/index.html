@@ -61,7 +61,7 @@ button{font-family:inherit;}
 .tab-bar{position:sticky;top:52px;z-index:199;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;}
 .tab-bar::-webkit-scrollbar{display:none;}
 .tabs{display:flex;max-width:1120px;margin:0 auto;padding:0 8px;}
-.tab{flex-shrink:0;height:44px;padding:0 14px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--text-sub);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .15s,border-color .15s;}
+.tab{flex-shrink:0;height:44px;padding:0 12px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--text-sub);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .15s,border-color .15s;}
 .tab .tn{font-size:16px;letter-spacing:.08em;}
 .tab.active{color:var(--text);border-bottom-color:var(--accent);}
 .tab.active .tn{color:var(--accent-text);}
@@ -76,6 +76,7 @@ button{font-family:inherit;}
 .sec .bgword{position:absolute;right:-4px;top:4px;font-size:clamp(110px,30vw,280px);line-height:.85;color:var(--line);letter-spacing:.02em;pointer-events:none;user-select:none;}
 .sec h1,.sec h2{position:relative;font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:.02em;line-height:.92;text-transform:uppercase;font-size:clamp(52px,13vw,100px);margin:16px 0 14px;}
 .sec h2{font-size:clamp(44px,10vw,72px);}
+.sec h2.xl{font-size:clamp(52px,13vw,100px);}
 .sec h1 em,.sec h2 em{font-style:normal;color:var(--accent);}
 .lead{position:relative;font-size:13px;line-height:1.75;color:var(--text-sub);max-width:46em;}
 
@@ -108,6 +109,8 @@ canvas{width:100% !important;touch-action:pan-y;}
 #lineChart{max-height:260px;}
 #growthChart{max-height:240px;}
 #rangeChart{max-height:240px;}
+#rangeWrap{position:relative;}
+@media(max-width:640px){#rangeChart{max-height:none;}}
 
 /* 입력 · 표 */
 .entry-page{padding:14px;}
@@ -157,7 +160,53 @@ canvas{width:100% !important;touch-action:pan-y;}
 .cta-title{font-size:clamp(22px,5vw,32px);font-weight:700;line-height:1.35;margin:14px 0 8px;}
 .cta-btn{display:inline-flex;align-items:center;margin-top:18px;padding:13px 26px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700;text-decoration:none;}
 .cta-btn:hover{opacity:.9;}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+.cta-row .cta-btn{margin-top:0;gap:8px;}
+.cta-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line-strong);}
+.cta-btn.ghost:hover{border-color:var(--accent);opacity:1;}
 .foot{border-top:1px solid var(--line);padding:16px 0 28px;font-size:11px;color:var(--text-sub);}
+
+/* 지도 */
+.map-card{margin-bottom:18px;}
+.map-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.map-top .kw{margin:0;}
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;}
+@media(min-width:820px){.map-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:24px;}}
+.tip-panel{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);}
+.tip-hint{font-size:11px;color:var(--text-sub);}
+.tip-title{font-size:12px;font-weight:700;margin-bottom:6px;}
+.tip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px;}
+@media(min-width:820px){.tip-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+.tip-item{display:flex;align-items:center;gap:6px;font-size:11px;min-width:0;}
+.tip-item i{width:10px;height:3px;border-radius:2px;flex:none;}
+.tip-item .tn{color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;}
+.tip-item b{font-variant-numeric:tabular-nums;font-weight:700;}
+#krMap{width:100%;height:auto;display:block;max-height:560px;}
+#krMap .rg{cursor:pointer;outline:none;}
+#krMap .rg path{stroke:var(--bg);stroke-width:1;stroke-linejoin:round;transition:opacity .15s;}
+#krMap .rg:hover path{opacity:.85;}
+#krMap .rg:focus-visible path,#krMap .rg.sel path{stroke:var(--accent);stroke-width:2.2;}
+#krMap .nd path{fill:var(--line);}
+#krMap text{font-family:'Noto Sans KR',sans-serif;font-size:10.5px;font-weight:700;fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none;}
+#krMap text.v{font-weight:500;font-size:9.5px;}
+@media(max-width:640px){#krMap text{font-size:12.5px;stroke-width:3.5px;}#krMap text.v{font-size:11.5px;}}
+#krMap .lead-line{stroke:var(--text-sub);stroke-width:.7;fill:none;}
+.map-legend{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--text-sub);margin-top:8px;}
+.map-legend .bar{flex:1;height:8px;border-radius:4px;max-width:220px;}
+.map-detail{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;min-height:84px;}
+.map-detail .nm{font-size:14px;font-weight:700;}
+.map-detail .big{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;}
+.map-detail .sub{font-size:11px;color:var(--text-sub);margin-top:2px;}
+.map-detail .hintx{font-size:12px;color:var(--text-sub);}
+.rank{list-style:none;}
+.rank li{display:grid;grid-template-columns:62px 1fr 76px;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12px;border-radius:6px;}
+.rank li.sel{background:var(--accent-tint);}
+.rank li:focus-visible{outline:2px solid var(--accent);}
+.rank .rn{font-weight:500;}
+.rank .tr{height:6px;border-radius:3px;background:var(--line);overflow:hidden;}
+.rank .tr i{display:block;height:100%;border-radius:3px;}
+.rank .rv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:11.5px;}
+.map-note{font-size:10.5px;color:var(--text-sub);margin-top:8px;line-height:1.6;}
 </style>
 </head>
 <body>
@@ -168,39 +217,58 @@ canvas{width:100% !important;touch-action:pan-y;}
 </div></header>
 
 <nav class="tab-bar" id="tabBar" role="tablist" aria-label="대시보드 메뉴"><div class="tabs">
-  <div class="tab active" data-tab="dashboard" role="tab" tabindex="0" aria-selected="true"><span class="tn en">01</span>대시보드</div>
-  <div class="tab" data-tab="compare" role="tab" tabindex="0" aria-selected="false"><span class="tn en">02</span>전년 비교</div>
-  <div class="tab" data-tab="entry" role="tab" tabindex="0" aria-selected="false"><span class="tn en">03</span>매출 입력</div>
-  <div class="tab" data-tab="national" role="tab" tabindex="0" aria-selected="false"><span class="tn en">04</span>전국 현황</div>
+  <div class="tab active" data-tab="recent" role="tab" tabindex="0" aria-selected="true"><span class="tn en">01</span>최근 현황</div>
+  <div class="tab" data-tab="dashboard" role="tab" tabindex="0" aria-selected="false"><span class="tn en">02</span>2026 현황</div>
+  <div class="tab" data-tab="compare" role="tab" tabindex="0" aria-selected="false"><span class="tn en">03</span>연도별 비교</div>
+  <div class="tab" data-tab="national" role="tab" tabindex="0" aria-selected="false"><span class="tn en">04</span>데이터</div>
 </div></nav>
 
 <div class="in"><aside class="notice" id="basisNotice" role="note">
   <b class="en">DATA NOTICE</b> <b>데이터 안내</b><br>
-  2026년 9월부터 오픈업 데이터의 집계 방식이 변경되어, 8월까지의 매출과 9월 이후 매출 사이에 차이가 발생했습니다. 9월 이후 값은 8월 이하 값과 직접 비교하거나 증감률을 해석할 때 유의해 주시기 바랍니다.
+  2026년 9월부터 추정 매출 산출 방식이 고도화되어 데이터에 반영되었습니다. 이에 따라 8월까지의 값과 9월 이후 값은 산출 기준이 달라, 직접 비교하거나 증감률을 해석할 때 유의해 주시기 바랍니다.
 </aside></div>
 
 <!-- ═══ DASHBOARD ═══ -->
-<div class="page active" id="page-dashboard">
+<div class="page active" id="page-recent">
+  <section class="sec"><div class="bgword en" aria-hidden="true">LATEST</div>
+    <div class="label en"><i></i>ONCC LATEST STATUS</div>
+    <h1>LATEST <em>STATUS</em><span class="sr-only"> 전국 미용실 최근 매출 현황</span></h1>
+    <p class="lead" id="recentLead"></p></section>
+  <div class="entry-page">
+    <div class="chart-card map-card">
+      <div class="map-top">
+        <span class="kw en"><b>01</b>MAP</span>
+        <div class="btn-scroll" role="group" aria-label="지도 표시 기준">
+          <button class="btn active" id="mapModeRev" type="button">매출</button>
+          <button class="btn" id="mapModeGrowth" type="button">전월 대비 증감률</button>
+        </div>
+      </div>
+      <span class="chart-title" id="mapTitle">지역별 매출</span>
+      <span class="chart-subtitle" id="mapSub"></span>
+      <div class="map-grid" style="margin-top:10px;">
+        <div>
+          <svg id="krMap" viewBox="0 0 440 458" role="img" aria-label="대한민국 광역 지도. 지역별 매출 또는 증감률을 색으로 표시합니다."></svg>
+          <div class="map-legend" id="mapLegend"></div>
+        </div>
+        <div>
+          <div class="map-detail" id="mapDetail" aria-live="polite"></div>
+          <ul class="rank" id="mapRank"></ul>
+          <p class="map-note" id="mapNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-dashboard">
   <section class="sec"><div class="bgword en" aria-hidden="true">REVENUE</div>
     <div class="label en"><i></i>ONCC MONTHLY TREND</div>
-    <h1>NATIONAL SALON<br><em>SALES 2026</em><span class="sr-only"> 전국 미용실 매출 데이터 2026</span></h1>
-    <p class="lead">전국 미용실 매출을 지역별·월별로 정리했습니다.<br>월별 추이와 전월 대비 증감률을 확인하실 수 있습니다.</p></section>
+    <h2 class="xl">NATIONAL SALON<br><em>SALES 2026</em></h2>
+    <p class="lead">전국 미용실 매출을 지역별·월별로 정리했습니다.<br>월별 추이와 전월 대비 증감률을 확인하실 수 있습니다. 매출 단위: 억</p></section>
   <div class="filter-bar" id="filterBar"><div class="in">
   <div class="filter-label">지역 필터 <span class="hint">여러 지역을 눌러 비교</span></div>
   <div class="btn-scroll" id="regionBtns">
     <button class="btn active" data-region="all">전체</button>
-    <button class="btn" data-region="서울">서울</button>
-    <button class="btn" data-region="경기">경기</button>
-    <button class="btn" data-region="인천">인천</button>
-    <button class="btn" data-region="부산">부산</button>
-    <button class="btn" data-region="충북">충북</button>
-    <button class="btn" data-region="경남">경남</button>
-    <button class="btn" data-region="충남">충남</button>
-    <button class="btn" data-region="강원">강원</button>
-    <button class="btn" data-region="대전">대전</button>
-    <button class="btn" data-region="대구">대구</button>
-    <button class="btn" data-region="광주(시)">광주(시)</button>
-    <button class="btn" data-region="전남광주시">전남광주시</button>
   </div>
   <div class="filter-label" style="margin-top:10px;">월 선택 <span class="hint">여러 월을 눌러 비교</span></div>
   <div class="btn-scroll" id="monthBtns"></div>
@@ -209,10 +277,11 @@ canvas{width:100% !important;touch-action:pan-y;}
     <div class="chart-card">
       <span class="kw en"><b>01</b>TREND</span>
       <span class="chart-title">월별 매출 추적</span>
-      <span class="chart-subtitle" id="lineSubtitle">실선: 월별 매출</span>
+      <span class="chart-subtitle" id="lineSubtitle">실선: 월별 매출 · 단위: 억</span>
       <div class="note">※ 9~10월은 집계 방식 변경 후 데이터로, 8월 이하와 전월 비교에서 제외했습니다</div>
       <div class="chart-legend" id="lineLegend"></div>
       <canvas id="lineChart" role="img" aria-label="월별 매출 추적 선 그래프"></canvas>
+      <div class="tip-panel" id="lineTip" aria-live="polite"></div>
     </div>
     <div class="chart-card">
       <span class="kw en"><b>02</b>GROWTH</span>
@@ -224,44 +293,19 @@ canvas{width:100% !important;touch-action:pan-y;}
       <span class="kw en"><b>03</b>RANGE</span>
       <span class="chart-title">월별 최고&amp;최저 매출</span>
       <span class="chart-subtitle" id="rangeSubtitle">지역별 변동폭 — 월 · 수치 표시 (1~8월)</span>
-      <canvas id="rangeChart" role="img" aria-label="지역별 최고·최저 매출 막대 그래프"></canvas>
+      <div id="rangeWrap"><canvas id="rangeChart" role="img" aria-label="지역별 최고·최저 매출 막대 그래프"></canvas></div>
     </div>
   </div>
 </div>
-
-<!-- ═══ ENTRY ═══ -->
-<div class="page" id="page-entry">
-  <section class="sec"><div class="bgword en" aria-hidden="true">ENTRY</div>
-    <div class="label en"><i></i>ONCC DATA ENTRY</div>
-    <h2>DATA <em>ENTRY</em></h2>
-    <p class="lead">월별 매출을 입력하면 대시보드에 즉시 반영됩니다.</p></section>
-  <div class="entry-page">
-    <div class="entry-header">
-      <span class="status-badge badge-saved" id="saveBadge">✓ 저장됨</span>
-    </div>
-    <div class="month-selector" id="monthSelector" style="margin-bottom:12px;"></div>
-    <div class="summary-row" id="summaryRow"></div>
-    <div class="entry-notice">
-      <strong>입력 방법</strong><br>
-      각 지역의 해당 월 매출을 입력하세요. 저장 버튼을 누르면 대시보드에 즉시 반영됩니다.<br>
-      <strong>신규 지역</strong>은 NEW로 표시됩니다 (전월 데이터 없음).
-    </div>
-    <div style="text-align:right; margin-bottom:12px;">
-      <button class="save-btn" onclick="saveEntryData()">저장 &amp; 반영</button>
-    </div>
-    <div id="entryTables"></div>
-  </div>
-</div>
-
 
 <!-- ═══ COMPARE ═══ -->
 <div class="page" id="page-compare">
-  <section class="sec"><div class="bgword en" aria-hidden="true">COMPARE</div>
-    <div class="label en"><i></i>ONCC YEAR OVER YEAR</div>
-    <h2>YEAR OVER <em>YEAR</em></h2>
-    <p class="lead">25년과 26년의 지역별 매출을 동월·누적 기준으로 비교합니다.</p></section>
+  <section class="sec"><div class="bgword en" aria-hidden="true">YEARLY</div>
+    <div class="label en"><i></i>ONCC YEAR BY YEAR</div>
+    <h2>YEAR BY <em>YEAR</em></h2>
+    <p class="lead">25년과 26년의 지역별 매출을 동월·누적 기준으로 비교합니다. 매출 단위: 억</p></section>
   <div style="padding:14px;">
-    <div class="note" style="margin:0 0 12px;">1~8월 누적 | 전남광주시는 6월부터 순천·여수·목포·광양·나주 포함</div>
+    <div class="note" style="margin:0 0 12px;">1~8월 누적 | 전남광주시는 6월부터 순천·여수·목포·광양·나주 포함 | 울산은 25년 12월 값만 있어 연도 비교 집계에서 제외</div>
 
     <!-- 연도 선택 -->
     <div style="margin-bottom:10px;">
@@ -293,6 +337,7 @@ canvas{width:100% !important;touch-action:pan-y;}
       <div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 6px;" id="cmpLineLegend"></div>
       <div id="cmpBasisNote" class="note" style="margin-bottom:8px;">※ 26년 9~10월은 집계 방식 변경 후 데이터로, 25년 동월 비교·증감률·누적에서는 제외했습니다</div>
       <canvas id="cmpLineChart" role="img" aria-label="25년과 26년 월별 매출 비교 선 그래프" style="max-height:260px;width:100%!important;touch-action:pan-y;"></canvas>
+      <div class="tip-panel" id="cmpLineTip" aria-live="polite"></div>
     </div>
 
     <div id="cmpMonthNote" class="note-box" style="display:none;">선택한 월·지역은 25년과 26년이 겹치는 데이터가 없어 전년 비교 값을 공란으로 둡니다. 각 연도 값은 위 추이 그래프에서 확인할 수 있습니다.</div>
@@ -300,7 +345,7 @@ canvas{width:100% !important;touch-action:pan-y;}
 
     <!-- 차트 2: 전년 대비 증감률 -->
     <div class="chart-card" id="cmpGrowthCard" style="margin-bottom:14px;">
-      <span class="kw en"><b>02</b>YOY MONTHLY</span>
+      <span class="kw en"><b>02</b>YEARLY MONTHLY</span>
       <span class="chart-title">전년 동월 대비 증감률</span>
       <span class="chart-subtitle">26년 vs 25년 동월 비교 (%)</span>
       <canvas id="cmpGrowthChart" role="img" aria-label="전년 동월 대비 증감률 그래프" style="max-height:220px;width:100%!important;touch-action:pan-y;"></canvas>
@@ -308,7 +353,7 @@ canvas{width:100% !important;touch-action:pan-y;}
 
     <!-- 차트 2-2: 지역별 누적 전년비 -->
     <div class="chart-card" id="cmpYoyCard" style="margin-bottom:14px;">
-      <span class="kw en"><b>03</b>YOY TOTAL</span>
+      <span class="kw en"><b>03</b>YEARLY TOTAL</span>
       <span class="chart-title">지역별 누적 전년비 비교</span>
       <span class="chart-subtitle" id="cmpYoySub">1~8월 누적, 26년 vs 25년 동기 (%) · 높은 순</span>
       <canvas id="cmpYoyChart" role="img" aria-label="지역별 누적 전년비 막대 그래프" style="max-height:240px;width:100%!important;touch-action:pan-y;"></canvas>
@@ -336,14 +381,16 @@ canvas{width:100% !important;touch-action:pan-y;}
 
 <!-- ═══ NATIONAL ═══ -->
 <div class="page" id="page-national">
-  <section class="sec"><div class="bgword en" aria-hidden="true">STATUS</div>
-    <div class="label en"><i></i>ONCC NATIONAL STATUS</div>
-    <h2>NATIONAL <em>STATUS</em></h2>
-    <p class="lead">월을 선택해 광역·시군구별 매출과 증감률을 확인하실 수 있습니다.</p></section>
+  <section class="sec"><div class="bgword en" aria-hidden="true">DATA</div>
+    <div class="label en"><i></i>ONCC REGIONAL DATA</div>
+    <h2>REGIONAL <em>DATA</em></h2>
+    <p class="lead">연도와 월을 선택해 광역·시군구별 매출과 증감률을 확인하실 수 있습니다.<br>매출 단위: 억 · 울산(광역)은 울산시 구·군 5곳의 합계입니다.</p></section>
   <div class="entry-page">
-    <div class="entry-header" style="margin-bottom:10px;">
-      <div class="month-selector" id="nationalMonthSel" style="margin-bottom:0;"></div>
+    <div class="entry-header" style="margin-bottom:10px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px;">
+      <div class="month-selector" id="nationalYearSel" role="group" aria-label="연도 선택" style="margin-bottom:0;min-width:0;"></div>
+      <div class="month-selector" id="nationalMonthSel" role="group" aria-label="월 선택" style="margin-bottom:0;min-width:0;"></div>
     </div>
+
     <div id="nationalTables"></div>
   </div>
 </div>
@@ -352,9 +399,12 @@ canvas{width:100% !important;touch-action:pan-y;}
   <div class="label en"><i></i>ONCC CONTACT</div>
   <h2 id="ctaTitle" class="cta-title">우리 살롱의 매출 구조가 궁금하시다면</h2>
   <p class="lead">전국 데이터와 비교한 살롱 진단부터 운영 전략까지, 편하게 문의해 주세요.</p>
-  <a class="cta-btn" href="https://oncc.kr/contact" target="_blank" rel="noopener">상담 문의</a>
+  <div class="cta-row">
+    <a class="cta-btn" href="https://forms.gle/1etvnu1QBxgdFWKr8" target="_blank" rel="noopener">상담 문의</a>
+    <a class="cta-btn ghost" href="https://www.instagram.com/oncc_official/" target="_blank" rel="noopener" aria-label="ONCC 인스타그램 (새 창)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>인스타그램</a>
+  </div>
 </section>
-<footer class="foot"><div class="in">© 2026 ONCC. 오픈업 추정 카드매출(헤어/이발/미용 업종) 기반 집계</div></footer>
+<footer class="foot"><div class="in">© 2026 ONCC. 추정 매출 데이터(헤어/이발/미용 업종) 기반 집계</div></footer>
 
 <script>
 // ═══════════════════════════════════════════
@@ -362,7 +412,7 @@ canvas{width:100% !important;touch-action:pan-y;}
 // ═══════════════════════════════════════════
 const MONTHS     = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
 const MONTH_KEYS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-const NATIONAL_REGIONS = ['서울','경기','인천','부산','충북','경남','충남','강원','대전','대구','광주(시)','전남광주시'];
+const NATIONAL_REGIONS = ['서울','경기','인천','부산','충북','경남','충남','강원','대전','대구','광주(시)','전남광주시','울산'];
 
 const BASE_DATA = {
   dec25: { 서울:1206, 경기:1074, 인천:241, 부산:165, 충북:134, 경남:135, 충남:103, 강원:104, 대전:97, 대구:104, '광주(시)':97, '전남광주시':97 }
@@ -384,7 +434,7 @@ const monthlyData = {
 };
 
 const hasData = new Set(['jan','feb','mar','apr','may','jun','jul','aug','sep','oct']);
-// 9월: 오픈업 현재 기준 단면 데이터 → 전월 대비·증감률 산출 제외 (10월은 9월 대비 산출)
+// 9월: 산출 방식 고도화 이후 첫 달 → 전월 대비·증감률 산출 제외 (10월은 9월 대비 산출)
 const NO_COMPARE = new Set(['sep']);
 
 const districtData = {
@@ -497,9 +547,19 @@ const districtData = {
 // ═══════════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════════
-const regions = NATIONAL_REGIONS;
+// 울산: 04 데이터의 울산시 구·군(5곳) 합계로 광역 값을 구성 (값을 직접 입력하면 입력값을 우선)
+(function(){
+  const sum=o=>Math.round(Object.values(o).reduce((a,b)=>a+b,0));
+  const u=districtData['울산시'];
+  if(BASE_DATA.dec25['울산']==null&&u.dec25) BASE_DATA.dec25['울산']=sum(u.dec25);
+  Object.keys(monthlyData).forEach(mk=>{ if(u[mk]&&monthlyData[mk]['울산']==null) monthlyData[mk]['울산']=sum(u[mk]); });
+})();
+// 02·03 지역 순서: 최신 월 매출이 큰 순서 (데이터 없는 지역은 맨 뒤)
+const _latestK=MONTH_KEYS.filter(k=>hasData.has(k)).pop();
+const regions = [...NATIONAL_REGIONS].sort((a,b)=>(monthlyData[_latestK]?.[b]??-1)-(monthlyData[_latestK]?.[a]??-1));
 let activeRegions = new Set(regions);
 let currentRegion = 'all';
+regions.forEach(r=>{const b=document.createElement('button');b.className='btn';b.dataset.region=r;b.textContent=r;document.getElementById('regionBtns').appendChild(b);});
 
 function avg(arr){ return arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 0; }
 function growth(c,p){ return (p && p!==0) ? (c-p)/p : null; }
@@ -565,7 +625,7 @@ function prevVal(mk,r){
 // CHART SETUP
 // ═══════════════════════════════════════════
 // 차트 계열 색: 다크(#090909)·라이트(#FFFFFF) 양쪽에서 3:1 이상 대비
-const palette=['#0096FF','#2FA84F','#E0712A','#8A63E0','#00A3B4','#D4577F','#C08400','#6C7AE0','#13A38F','#C0504A','#B26BD0','#7C9A00'];
+const palette=['#0096FF','#2FA84F','#E0712A','#8A63E0','#00A3B4','#D4577F','#C08400','#6C7AE0','#13A38F','#C0504A','#B26BD0','#7C9A00','#A8794A'];
 // 색 토큰(CSS 변수)을 런타임에 읽어 캔버스에 적용
 const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const TC={ get text(){return cv('--text');}, get sub(){return cv('--text-sub');}, get line(){return cv('--line');},
@@ -636,7 +696,7 @@ const rangeValuePlugin={
         ctx.save(); ctx.fillStyle=di===0?TC.up:TC.down;
         ctx.font='bold 10px "Noto Sans KR",sans-serif';
         ctx.textAlign='center'; ctx.textBaseline=di===0?'bottom':'top';
-        ctx.fillText(ml+' · '+val.toLocaleString(),bar.x,di===0?bar.y-4:bar.y+4); ctx.restore();
+        if(chart.options.indexAxis==='y'){ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(ml+' · '+val.toLocaleString(),bar.x+5,bar.y);}else{ctx.fillText(ml+' · '+val.toLocaleString(),bar.x,di===0?bar.y-4:bar.y+4);} ctx.restore();
       });
     });
   }
@@ -656,7 +716,7 @@ const monthOnlyPlugin={
         ctx.save(); ctx.fillStyle=di===0?TC.up:TC.down;
         ctx.font='bold 8.5px "Noto Sans KR",sans-serif';
         ctx.textAlign='center'; ctx.textBaseline=di===0?'bottom':'top';
-        ctx.fillText(label+' · '+val.toLocaleString(),bar.x,di===0?bar.y-4:bar.y+4); ctx.restore();
+        if(chart.options.indexAxis==='y'){ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label+' · '+val.toLocaleString(),bar.x+5,bar.y);}else{ctx.fillText(label+' · '+val.toLocaleString(),bar.x,di===0?bar.y-4:bar.y+4);} ctx.restore();
       });
     });
   }
@@ -681,6 +741,20 @@ function buildLineDatasets(){
   });
 }
 
+function setLineTipHint(){
+  const el=document.getElementById('lineTip'); if(!el) return;
+  el.innerHTML='<div class="tip-hint">그래프를 누르면 해당 월의 지역별 매출이 모두 표시됩니다. (단위: 억)</div>';
+}
+function makeTipHandler(id){ return function(ctx){
+  const {tooltip}=ctx; const el=document.getElementById(id); if(!el||tooltip.opacity===0) return;
+  const pts=(tooltip.dataPoints||[]).filter(p=>p.parsed.y!=null).sort((a,b)=>b.parsed.y-a.parsed.y);
+  if(!pts.length) return;
+  const title=(tooltip.title&&tooltip.title[0])||'';
+  const col=p=>{const c=p.dataset.borderColor; return typeof c==='string'?c:'var(--accent)';};
+  el.innerHTML=`<div class="tip-title">${title}</div><div class="tip-grid">`+pts.map(p=>`<div class="tip-item"><i style="background:${col(p)}"></i><span class="tn">${p.dataset.label}</span><b>${p.parsed.y.toLocaleString()}억</b></div>`).join('')+'</div>';
+}; }
+const lineTipHandler=makeTipHandler('lineTip'), cmpTipHandler=makeTipHandler('cmpLineTip');
+function setCmpTipHint(){ const el=document.getElementById('cmpLineTip'); if(el) el.innerHTML='<div class="tip-hint">그래프를 누르면 해당 월의 지역별 매출이 모두 표시됩니다. (단위: 억)</div>'; }
 const lineCtx=document.getElementById('lineChart').getContext('2d');
 const lineChart=new Chart(lineCtx,{
   type:'line',
@@ -691,16 +765,14 @@ const lineChart=new Chart(lineCtx,{
     interaction:{mode:'index',intersect:false},
     plugins:{
       legend:{display:false},
-      tooltip:{filter:item=>item.dataset._role==='line',
-        callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y?.toLocaleString()??'-'}`},
-        titleFont:{size:11},bodyFont:{size:10},padding:8}
+      tooltip:{enabled:false,filter:item=>item.dataset._role==='line',external:lineTipHandler}
     },
     scales:{
       x:{grid:{},ticks:{font:{size:9},maxRotation:0}},
       y:{grid:{},ticks:{font:{size:9},maxTicksLimit:5}}
     }
   },
-  plugins:[pointValuePlugin]
+  plugins:[pointValuePlugin,{id:'tipReset',afterUpdate(){setLineTipHint();}}]
 });
 
 function renderLineLegend(){
@@ -845,6 +917,19 @@ const rangeChart=new Chart(rangeCtx,{
   plugins:[rangeValuePlugin,monthOnlyPlugin]
 });
 
+const mqMobile=window.matchMedia('(max-width:640px)');
+function applyRangeLayout(){
+  const m=mqMobile.matches, o=rangeChart.options, n=rangeChart.data.labels.length;
+  o.indexAxis=m?'y':'x';
+  o.maintainAspectRatio=!m;
+  o.layout={padding:m?{top:4,right:78}:{top:26}};
+  o.scales=m
+    ?{x:{grid:{},ticks:{font:{size:9},maxTicksLimit:5}},y:{grid:{display:false},ticks:{font:{size:10},autoSkip:false}}}
+    :{x:{grid:{},ticks:{font:{size:9},maxRotation:0}},y:{grid:{},ticks:{font:{size:9},maxTicksLimit:5}}};
+  document.getElementById('rangeWrap').style.height=m?(n*46+40)+'px':'';
+  rangeChart.update(); rangeChart.resize();
+}
+mqMobile.addEventListener('change',applyRangeLayout);
 function updateRangeChart(){
   const {labels,maxVals,minVals,maxML,minML}=buildRangeData();
   rangeChart.data.labels=labels;
@@ -854,7 +939,7 @@ function updateRangeChart(){
   document.getElementById('rangeSubtitle').textContent=
     (()=>{ const sel=selMonthIdx.size?` (${fmtMonthSel(statMonths().map(k=>MONTH_KEYS.indexOf(k)))})`:' (1~8월)';
       return currentRegion==='all'?'지역별 변동폭 — 월 · 수치 표시'+sel:(activeRegions.size>1?'선택 지역 최고/최저 — 월 · 수치 표시'+sel:'해당 지역 최고/최저 — 월 · 수치 표시'+(selMonthIdx.size?sel:'')); })();
-  rangeChart.update();
+  applyRangeLayout();
 }
 updateRangeChart();
 
@@ -959,7 +1044,7 @@ document.getElementById('tabBar').addEventListener('click',e=>{
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t===tab)));
   document.getElementById('page-'+id).classList.add('active');
   document.getElementById('filterBar').style.display=id==='dashboard'?'block':'none';
-  if(id==='entry') renderEntryPage();
+  if(id==='recent') renderMap(latestMonth);
   if(id==='national') renderNationalPage();
   if(id==='compare') renderComparePage();
 });
@@ -967,41 +1052,17 @@ document.getElementById('tabBar').addEventListener('click',e=>{
 // ═══════════════════════════════════════════
 // ENTRY PAGE
 // ═══════════════════════════════════════════
-let entryMonth='oct';
 
-function renderMonthSelector(containerId,activeMk,onSelect){
+function renderMonthSelector(containerId,activeMk,onSelect,hasSet){
+  const hs=hasSet||hasData;
   const el=document.getElementById(containerId); el.innerHTML='';
   MONTH_KEYS.forEach((mk,i)=>{
     const btn=document.createElement('button');
-    btn.className='month-btn'+(mk===activeMk?' active':'')+(hasData.has(mk)?' has-data':'');
+    btn.className='month-btn'+(mk===activeMk?' active':'')+(hs.has(mk)?' has-data':'');
     btn.textContent=MONTHS[i];
     btn.onclick=()=>onSelect(mk);
     el.appendChild(btn);
   });
-}
-
-function renderSummary(mk){
-  const el=document.getElementById('summaryRow');
-  const gVals=regions.map(r=>{
-    const c=monthlyData[mk]?.[r],p=prevVal(mk,r);
-    return (c!=null&&p!=null)?(c-p)/p*100:null;
-  }).filter(v=>v!==null);
-  const missing=regions.filter(r=>r!=='광주(시)'&&monthlyData[mk]?.[r]==null);
-  const total=regions.reduce((s,r)=>s+(monthlyData[mk]?.[r]??0),0);
-  const avgG=gVals.length?avg(gVals):0;
-  const ups=gVals.filter(v=>v>0).length,downs=gVals.filter(v=>v<0).length;
-  const mn=MONTHS[MONTH_KEYS.indexOf(mk)];
-  el.innerHTML=`
-    <div class="summary-card ${avgG>0?'up':avgG<0?'down':'neutral'}">
-      <div class="s-label">${mn} 전국 합계</div>
-      <div class="s-val">${missing.length?'–':total.toLocaleString()}</div>
-      <div class="s-sub ${NO_COMPARE.has(mk)?'growth-zero':avgG>0?'growth-pos':avgG<0?'growth-neg':'growth-zero'}">${NO_COMPARE.has(mk)?'전월 비교 제외':(avgG>0?'▲':'▼')+' 평균 '+Math.abs(avgG).toFixed(1)+'%'}${missing.length?' · '+missing.join('·')+' 미입력':''}</div>
-    </div>
-    <div class="summary-card neutral">
-      <div class="s-label">지역별 동향</div>
-      <div class="s-val" style="font-size:14px;">${NO_COMPARE.has(mk)?'<span style="color:var(--text-sub)">–</span>':`<span style="color:var(--up)">▲${ups}</span><span style="color:var(--text-sub);font-size:12px;margin:0 4px">/</span><span style="color:var(--down)">▼${downs}</span>`}</div>
-      <div class="s-sub" style="color:var(--text-sub)">상승 / 하락 지역</div>
-    </div>`;
 }
 
 const cityGroups=[
@@ -1025,80 +1086,6 @@ function getPrevDistrict(gk,r,mk){
   return src[MONTH_KEYS[idx-1]]?.[r]??null;
 }
 
-function renderEntryTables(mk){
-  const el=document.getElementById('entryTables'); el.innerHTML='';
-  cityGroups.forEach(group=>{
-    const store=group.key==='national'?monthlyData:(districtData[group.key]||{});
-    let rows='';
-    group.regions.forEach(r=>{
-      const curr=(group.key==='national'?monthlyData[mk]:store[mk])?.[r];
-      const prev=group.key==='national'?prevVal(mk,r):getPrevDistrict(group.key,r,mk);
-      const g=(curr!=null&&prev!=null)?growth(curr,prev):null;
-      const isNew=!NO_COMPARE.has(mk)&&(prev===null||prev===undefined);
-      const gFmt=NO_COMPARE.has(mk)?{text:'비교 제외',cls:'growth-zero'}:(curr==null?{text:'–',cls:'growth-zero'}:fmtG(g));
-      const inputId=`inp-${group.key}-${r}-${mk}`;
-      rows+=`<tr>
-        <td class="region-name">${r}${isNew?' <span class="new-tag">NEW</span>':''}</td>
-        <td class="prev-val">${prev!=null?prev.toLocaleString():'-'}</td>
-        <td><input type="number" id="${inputId}" class="num-input${isNew?' new-entry':''}" value="${curr!=null?curr:''}" placeholder="-" oninput="markUnsaved()"></td>
-        <td class="growth-cell ${gFmt.cls}" id="g-${group.key}-${r}-${mk}">${gFmt.text}</td>
-      </tr>`;
-    });
-    const section=document.createElement('div'); section.className='entry-section';
-    section.innerHTML=`
-      <div class="section-label">${group.label}</div>
-      <div style="overflow-x:auto;">
-      <table class="entry-table">
-        <thead><tr><th>지역</th><th class="right">전월</th><th class="right">${MONTHS[MONTH_KEYS.indexOf(mk)]} 입력</th><th class="right">증감률</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table></div>`;
-    el.appendChild(section);
-  });
-}
-
-function renderEntryPage(){
-  renderMonthSelector('monthSelector',entryMonth,mk=>{
-    entryMonth=mk;
-    renderMonthSelector('monthSelector',entryMonth,arguments.callee);
-    renderSummary(entryMonth); renderEntryTables(entryMonth);
-  });
-  renderSummary(entryMonth); renderEntryTables(entryMonth);
-}
-
-function markUnsaved(){
-  const b=document.getElementById('saveBadge');
-  b.className='status-badge badge-unsaved'; b.textContent='● 미저장';
-}
-
-function saveEntryData(){
-  const mk=entryMonth;
-  if(!monthlyData[mk]) monthlyData[mk]={};
-  NATIONAL_REGIONS.forEach(r=>{
-    const inp=document.getElementById(`inp-national-${r}-${mk}`);
-    if(inp&&inp.value!=='') monthlyData[mk][r]=parseFloat(inp.value);
-  });
-  Object.keys(districtData).forEach(gk=>{
-    const src=districtData[gk];
-    if(!src[mk]) src[mk]={};
-    const allR=Object.keys(src.jan||src.dec25||{});
-    allR.forEach(r=>{
-      const inp=document.getElementById(`inp-${gk}-${r}-${mk}`);
-      if(inp&&inp.value!=='') src[mk][r]=parseFloat(inp.value);
-    });
-  });
-  hasData.add(mk);
-  refreshCharts();
-  const b=document.getElementById('saveBadge');
-  b.className='status-badge badge-saved'; b.textContent='✓ 저장됨';
-  renderSummary(mk);
-  renderMonthSelector('monthSelector',entryMonth,mk2=>{
-    entryMonth=mk2;
-    renderMonthSelector('monthSelector',entryMonth,arguments.callee);
-    renderSummary(entryMonth); renderEntryTables(entryMonth);
-  });
-  alert(`${MONTHS[MONTH_KEYS.indexOf(mk)]} 데이터가 저장되어 대시보드에 반영되었습니다.`);
-}
-
 function refreshCharts(){
   lineChart.data.labels=getMonthLabels();
   lineChart.data.datasets=buildLineDatasets();
@@ -1114,29 +1101,52 @@ function refreshCharts(){
 // ═══════════════════════════════════════════
 // NATIONAL PAGE
 // ═══════════════════════════════════════════
-let nationalMonth='oct';
+let nationalMonth='oct', nationalYear=26;
+const ALL_MONTHS=new Set(MONTH_KEYS);
 
 function renderNationalPage(){
-  renderMonthSelector('nationalMonthSel',nationalMonth,mk=>{
-    nationalMonth=mk;
-    renderMonthSelector('nationalMonthSel',nationalMonth,arguments.callee);
-    renderNationalTables(nationalMonth);
+  const ys=document.getElementById('nationalYearSel'); ys.innerHTML='';
+  [25,26].forEach(y=>{
+    const btn=document.createElement('button');
+    btn.className='month-btn has-data'+(y===nationalYear?' active':''); btn.textContent=y+'년';
+    btn.setAttribute('aria-pressed',String(y===nationalYear));
+    btn.onclick=()=>{
+      nationalYear=y;
+      if(y===26&&!hasData.has(nationalMonth)) nationalMonth=latestMonth;
+      renderNationalPage();
+    };
+    ys.appendChild(btn);
   });
+  renderMonthSelector('nationalMonthSel',nationalMonth,mk=>{nationalMonth=mk;renderNationalPage();},nationalYear===25?ALL_MONTHS:hasData);
   renderNationalTables(nationalMonth);
 }
 
 function renderNationalTables(mk){
   const el=document.getElementById('nationalTables');
-  const mn=MONTHS[MONTH_KEYS.indexOf(mk)];
+  const idx=MONTH_KEYS.indexOf(mk), mn=MONTHS[idx], yr=nationalYear, y2=String(yr);
   el.innerHTML='';
   cityGroups.forEach(group=>{
-    const store=group.key==='national'?monthlyData:(districtData[group.key]||{});
+    let regs=group.regions, getCur, getPrev, skip=false;
+    if(yr===26){
+      const store=group.key==='national'?monthlyData:(districtData[group.key]||{});
+      getCur=r=>(group.key==='national'?monthlyData[mk]:store[mk])?.[r];
+      getPrev=r=>group.key==='national'?prevVal(mk,r):getPrevDistrict(group.key,r,mk);
+    } else if(group.key==='national'){
+      regs=group.regions.filter(r=>data25[r]);
+      getCur=r=>data25[r][idx]??null;
+      getPrev=r=>idx>0?(data25[r][idx-1]??null):null;
+    } else {
+      // 25년 시군구 데이터는 12월만 있음
+      skip=(mk!=='dec');
+      getCur=r=>districtData[group.key]?.dec25?.[r]??null;
+      getPrev=r=>null;
+    }
+    if(skip) return;
     let rows='';
-    group.regions.forEach(r=>{
-      const curr=(group.key==='national'?monthlyData[mk]:store[mk])?.[r];
-      const prev=group.key==='national'?prevVal(mk,r):getPrevDistrict(group.key,r,mk);
+    regs.forEach(r=>{
+      const curr=getCur(r), prev=getPrev(r);
       const g=(curr!=null&&prev!=null)?growth(curr,prev):null;
-      const gFmt=NO_COMPARE.has(mk)?{text:'비교 제외',cls:'growth-zero'}:(curr==null?{text:'–',cls:'growth-zero'}:fmtG(g));
+      const gFmt=(yr===26&&NO_COMPARE.has(mk))?{text:'비교 제외',cls:'growth-zero'}:((curr==null||prev==null)?{text:'–',cls:'growth-zero'}:fmtG(g));
       rows+=`<tr>
         <td class="region-name">${r}</td>
         <td class="prev-val">${prev!=null?prev.toLocaleString():'-'}</td>
@@ -1149,16 +1159,116 @@ function renderNationalTables(mk){
       <div class="section-label">${group.label}</div>
       <div style="overflow-x:auto;">
       <table class="entry-table">
-        <thead><tr><th>지역</th><th class="right">전월</th><th class="right">${mn}</th><th class="right">증감률</th></tr></thead>
+        <thead><tr><th>지역</th><th class="right">전월 (억)</th><th class="right">${y2}년 ${mn} (억)</th><th class="right">증감률</th></tr></thead>
         <tbody>${rows}</tbody>
       </table></div>`;
     el.appendChild(section);
   });
+  if(yr===25&&mk!=='dec'){
+    const p=document.createElement('p'); p.className='note-box';
+    p.textContent='25년 시군구별 데이터는 12월만 제공됩니다. 12월을 선택하시면 확인하실 수 있습니다.';
+    el.appendChild(p);
+  }
+  if(yr===25&&idx===0){
+    const p=document.createElement('p'); p.className='note-box';
+    p.textContent='25년 1월은 전월(24년 12월) 데이터가 없어 증감률을 표시하지 않습니다.';
+    el.appendChild(p);
+  }
 }
+
+const MAP_W=491,MAP_H=467;
+const KR_MAP={"39":{"n":"제주","k":"제주","d":"M159.7,424.6L160.8,426.5L160.5,427.5L159.2,427.3L158.7,426.3L159.7,424.6ZM148.1,421.2L149.4,422L151.3,421.7L151.5,422.9L153.2,424.5L154.2,424.1L156.2,424.5L157.1,426.5L156.3,427.7L156.9,428.9L158.4,428.8L158.7,429.8L157.8,430.6L156.6,434.4L156.5,435.6L155.4,435.9L154.3,437.2L153.9,438.7L152.4,440.3L152.7,441L151.8,442.4L150,443L148,442.5L145.8,444.9L144.9,444.8L142.2,445.6L140.1,445.5L138.9,445.9L137.4,447.9L136,448.3L135.2,447.7L132.7,448.2L130.9,447.9L130.1,448.8L128.7,448.8L127.5,449.4L126.2,448L124.9,448.7L123.7,447.7L121.8,448.7L117.5,448.1L116.1,449.4L115.7,450.7L114.3,451.8L112.8,450.2L111.7,448.4L109.6,447.5L108.4,446.4L106.9,443.7L107.3,443.1L107,441.1L107.4,439.3L108.9,437.8L110.4,436.8L111.1,435.6L112,435.2L113.6,433.5L113.6,432L116.6,430.6L116.8,429.4L118.6,429.4L121.9,427.5L122.5,427.9L128.2,425.8L129,424.9L130.5,425.3L132.1,424.1L132.7,425L134.9,424.4L136,423.6L138.3,423.5L139,422L140,422.4L143.9,422L144.5,421.6L146.5,421.8L148.1,421.2Z","x":133.1,"y":436.1},"38":{"n":"경남","k":"경남","d":"M244.7,332.3L246.6,332.7L247.4,334.9L245.1,334.6L243.9,333.5L244.7,332.3ZM240.7,327.3L242.2,327.7L242.4,329L241.2,329L240.7,327.3ZM261.1,318.8L261.8,321.5L262.8,322.8L261.6,323.6L260.3,323.3L260.4,322.1L259.5,321.1L261.1,318.8ZM244.8,316.7L246.5,318.5L245.4,320L243.2,319.5L242.3,318.1L243.4,316.9L244.8,316.7ZM242,315.1L243,315.8L242,317.6L241.1,317.9L240.1,316.6L240.3,315.6L242,315.1ZM231.2,310.3L231.5,312L233.5,314.3L233,316.3L233.2,317.6L230.7,316.2L230.6,316.9L228.2,317.1L226.9,316.5L226.5,314.3L227.6,313.5L228.7,311L229.5,310.3L231.2,310.3ZM222.1,308L223.6,308.6L224.4,310.7L223.9,311.9L222.3,314.1L224,317.5L225.2,317.9L226,319.6L228.4,317.3L231.2,317.6L233,318.3L233.1,320.1L232.4,320.5L232.8,324.5L230.7,326.7L229.9,326.3L228.1,327.4L226.1,327.5L225.4,325.6L225.6,321.9L224.3,322L222.7,322.9L223.2,325.3L221.5,326.5L220.2,326.1L219.4,324.7L218.1,324.1L219.2,322.6L218.1,319.8L216.6,317.2L216.2,315.4L217.5,314L217.8,312.1L219.1,311.6L219.4,309.7L220.4,308.4L222.1,308ZM274.1,300.4L275.1,301.2L276.3,301L276.9,302.2L275.6,303.2L275.1,305.4L277.3,308L276.7,308.9L277,310.6L276.6,311.8L275.2,312.7L276.4,313.9L277.8,312.6L278.3,314.5L275.6,316.7L278.2,320.7L276.1,320.5L276.1,319.1L274.9,319.4L273.7,319L273.3,320.6L273.8,321.2L271.4,323.1L272.3,324.8L273.4,324.5L274.4,325.2L270.4,325.6L271,326.7L269.5,328.2L267.5,326.9L269,326.1L269.2,325.4L267.3,324.9L266.4,322.9L265,322.1L264.7,321L267.4,320.5L267.8,319.9L267.9,317.4L267.4,315.7L265.1,317.3L263.3,319.4L262.3,317.3L261,316.7L260.3,313.8L261.9,311.4L263.2,311L264,309.9L265.4,311.2L267.7,310.7L268.7,311.8L269.6,311.7L268.6,308.9L267.9,308L270.1,306.7L271.9,306.7L272.1,305.3L270.2,304.8L270.9,302.9L271.9,302.1L272.3,304.7L273.3,303.1L274.1,300.4ZM253.6,253.5L254.3,253.9L257.6,252.6L258.6,251.3L261.2,251.5L262.5,251.2L262.8,248.3L263.9,247.7L264.7,250.2L264.6,252.5L266.1,253.2L267.8,255.6L269.3,256.1L272.7,254.6L274.9,254.9L275.7,256.2L277.1,256L279.5,257.1L281.2,257.2L282.1,255.4L284.3,254.7L285.7,254.7L286.9,252.7L289.5,251.3L291.2,251.6L294.1,253.8L295.6,252.8L296.8,253.2L297.1,254.4L296.7,255.7L295.1,257L293.4,257.7L295,260.3L296.9,260.6L302.4,263.1L302.6,264.3L304.6,266.8L306,268L307.2,268.2L308.4,267.6L309.9,270.1L308.8,271.8L308.2,274.1L306.9,274.8L305.2,273.8L303.8,275.4L302.8,278.3L301.3,278.8L300.2,279.9L299.3,279.4L298.7,280.7L296.2,281.2L295.2,284.4L290.3,285.9L287.7,286.1L286.8,287.1L287.5,288.7L286.5,290L285,290.7L281.7,290.7L282.2,292L284.2,293L284.9,294.9L283.6,295.6L282.2,296.3L280.7,295.2L277.7,296.1L275.7,295.1L274.7,291.4L273,293L271.1,291.4L269.7,291.8L268.4,289.5L267.9,286.5L266.5,288.5L268.9,292.7L269,295.1L270.4,296.2L271.3,298.1L269.1,299.1L267.3,299.4L266.2,298L266.3,296.8L264.5,294.4L263.4,295.7L261.4,294.9L260.1,295.7L259.6,297.8L258.2,297.8L257.4,299.1L256.3,298.6L254.3,299.7L254.8,300.8L258.6,299.4L258.7,297.9L261.1,298.4L260.3,300.3L262.4,302.5L260.8,304.3L259.8,304.7L258.2,304.2L258.2,306.7L257.6,307.2L257.8,309.2L256.9,312.3L257.7,313.7L258.9,310.6L260.1,312.9L259.3,313.8L259,316.2L257.1,317.3L258.3,317.9L258.4,319.8L257.9,321.7L257.2,322.9L256,323.1L254.9,320.9L254,320.4L254.2,318.8L251.5,317.7L252.8,316.8L254,317.9L254.1,315.8L255.2,314.8L253.9,313.4L253.1,314.3L250.4,313.2L248.8,311.6L249.4,311.1L252.6,311.1L252,309.2L251.2,308.2L248.9,308.9L249,310.9L247.8,311.5L246.6,310.8L246.9,309.1L245,308.3L242,308.8L242.5,309.9L242.1,310.8L242.4,312.3L240.8,312.2L237.1,311.5L234.1,309.9L232.7,309.5L231,307.2L232.4,305.4L231.6,303.6L232.3,302.3L230.7,300.9L229.6,301.7L230.2,303L230,304.3L228.3,304.5L227.9,305.5L226.4,304.6L225.6,305.6L224.5,304.2L224.2,302.6L222.6,306.1L222.6,307.1L220.7,308L218.2,307.8L214.8,308.6L213.4,305.9L214.3,304.6L214.9,302.2L213.9,301.2L213.7,299.5L211.8,298.6L211.6,297.2L210.4,297L208.8,295.2L208.8,293L203.9,288.2L203.7,284.2L203.1,282.2L202.2,281.7L201,278.3L202,278.1L203.8,276.4L204,275.4L203.2,273.7L205.1,270.4L206.6,269.5L206.9,266.9L205.4,266.8L204.8,265.7L204.9,264.4L206,263.8L204.2,260.6L204.1,259.9L201.9,258.2L201.6,257.3L203.2,255.7L203.3,253.9L204.3,253L203.8,251L204.3,249.3L205.1,248.7L205.5,246.4L206.5,245.4L206.6,241.4L209.1,239L210.4,238.3L212.1,234.5L213.9,234.9L214.9,233.8L216.3,233.7L217.8,232.3L218.5,232.6L219.2,230.7L221.6,228.6L221.4,230.4L221.9,230.9L223.4,230.5L224.4,231.6L224.5,233.5L225.8,233L227.1,233.9L228,233.3L228.8,235L229.8,235.7L231.1,235.1L232.4,235.6L233.7,234.7L237.3,236.2L237.1,237.7L237.6,238.9L239.1,239.2L239.9,241.1L241.4,241.8L242.4,244.4L242.4,247.5L240.9,248.4L239.9,248.4L239.9,250.1L241.3,249.7L242.4,250.9L244.7,251.1L245.2,249.9L246.3,250.9L247.5,250.2L249.3,249.9L252.6,251L253.6,253.5Z","x":246.1,"y":273.7},"37":{"n":"경북","k":"경북","d":"M325.2,250.3L322.7,249.2L318.8,247.9L315.4,250.5L312.6,250L312.2,249L312.8,246.9L312.2,246.1L310.9,246L309.1,244.5L306,245L305,244.2L304.3,245.3L301.3,246.1L300,247.8L299.9,249.6L300.3,251.2L298.5,250.3L295.6,252.8L294.1,253.8L291.2,251.6L289.5,251.3L286.9,252.7L285.7,254.7L284.3,254.7L282.1,255.4L281.2,257.2L279.5,257.1L277.1,256L275.7,256.2L274.9,254.9L272.7,254.6L269.3,256.1L267.8,255.6L266.1,253.2L264.6,252.5L264.7,250.2L263.9,247.7L265.1,244.7L267.5,243L269.9,243.2L269.5,244.2L270.4,246L271.3,245.8L273.1,244.6L274.4,244.5L274.9,243.6L275.2,241.5L274.3,238.9L276.5,237.6L276,235.9L278.9,233.4L279.6,231.2L279.2,228.6L278,227.5L278.4,226.2L278,225.2L278.5,224L277.5,222.9L277.2,221.3L274.8,220.4L270,221.1L268.1,223.4L265.9,224.1L264,223.6L264.5,226.6L263.7,228.4L261.7,230.2L260.6,230.2L260,229.3L260.6,226.9L258.3,227L256.8,228.1L255.8,230.7L254.6,232.7L254.9,233.9L257.1,233.8L259.5,234.7L260.7,235.8L260.1,237.4L256.9,237.3L256,238.3L254.7,241.1L255.1,242.5L257.7,244.2L257.8,246L256.7,246.8L252.9,245.6L252.3,246L252.6,247.8L254.3,249.9L255.7,251L254.6,253.5L253.6,253.5L252.6,251L249.3,249.9L247.5,250.2L246.3,250.9L245.2,249.9L244.7,251.1L242.4,250.9L241.3,249.7L239.9,250.1L239.9,248.4L240.9,248.4L242.4,247.5L242.4,244.4L241.4,241.8L239.9,241.1L239.1,239.2L237.6,238.9L237.1,237.7L237.3,236.2L233.7,234.7L232.4,235.6L231.1,235.1L229.8,235.7L228.8,235L228,233.3L227.1,233.9L225.8,233L224.5,233.5L224.4,231.6L223.4,230.5L221.9,230.9L221.4,230.4L221.6,228.6L221.2,227.6L223,226.5L222,222.9L220.8,221.9L220.8,219.8L222.6,218.4L223.5,217.2L224.8,217.5L226.5,216L226.2,213.9L226.8,211.9L228.2,211.1L228.7,209.1L227.4,206.2L228.1,205.2L229.9,204.5L231.6,205.7L232.5,205.2L232.4,204L231,201.9L232.1,200.6L229.7,199.3L227.8,200L226.9,201.1L225.6,200.6L224.4,198.8L221.9,197.7L221,199.1L219.2,199L218.5,196.3L219.2,194.5L221.1,193.4L221.8,192.3L220.6,188.4L221.2,187.1L220.6,185.8L221.2,183.8L221.1,182.2L222.8,180L222.4,178.6L220.6,177.5L220.6,176.1L219.8,175L217.3,174.8L215.6,173.1L217.3,171.4L219,171.4L218.9,169.7L219.9,169.6L220.7,167.9L221.7,170L224.5,171L224.9,168.2L224.5,167.1L221.5,165L224.5,164.8L224.5,163.7L225.6,162.7L226.4,161.2L228.1,162.8L229.2,162.9L230.5,162.1L232.2,163.6L233.7,163.6L233.6,162.5L231.2,160.3L232.7,156.6L232.9,154.7L234.6,155.7L236.1,155.6L236.5,154.5L238.3,153.2L240,154.4L243.5,154.8L243.2,152.1L244.5,152.1L245.1,150.1L247.8,151.4L248.7,153.2L250.3,154.8L251.2,154.6L253.4,156L254.3,154.9L256.9,155.1L258.8,152L258.7,150.7L257.2,149.8L258.2,147.7L258.3,145.5L259.5,145L259.7,143.9L263.1,141.5L263.2,140.7L265.1,140.2L266.9,138.3L266.5,137.1L267.8,136L270.8,136.4L272.3,134.3L274.7,135.3L275.5,136.3L277.8,136.3L278.9,137.3L279.6,136.7L278.9,134.9L279.8,134.4L281.1,132.4L282.7,133.3L283.9,133.2L285.2,135.4L287.1,136L288.5,136L290.2,132.1L291.7,131.8L292.7,133.3L294.2,132.7L299.7,134.1L300.4,132L301.7,131.4L304.7,132.9L308.3,136.3L310.8,136L310.3,133.6L311.9,131.8L313,131.2L313.4,130L314.9,130.3L315.5,129.1L317.9,127.7L319.5,127.6L320.7,129.8L320.5,131.4L322.2,133.3L323.7,134.4L322.9,135.3L322.6,137.7L323.2,139.1L322.5,141.3L323.2,143.6L323.3,148.1L322.9,148.8L323.8,152.1L325.7,154.8L326.1,157L327.1,158.7L326.4,159.5L327,161.6L326.7,162.3L327,164.3L326.2,165.4L324.4,166.7L322.7,170.6L322.6,172.9L323.4,175L324.6,176.4L325,180.4L324.2,182L324.4,183.7L324.3,186.5L323.6,188.4L321.6,191.6L320.5,194.3L320.8,195.2L320.2,198L320.7,199.1L320.1,200.8L320.9,201.9L320.9,204.2L320.1,204.7L320.4,206.1L321.4,206.9L321.9,208.1L321.7,210.6L324.6,213.4L323.1,214.4L323.2,215.4L320.6,216.7L320.3,217.5L320.8,219.2L323,220.6L323.9,221.9L325.3,222.3L326.8,220.6L328.7,219.5L328.8,218.6L330.7,216.9L331.7,214.7L333.1,215.3L334.1,220L333.8,221L332.3,222.4L332.1,224.3L330.8,226.9L329.8,227.6L330.4,229.4L329.9,232.1L330.4,232.8L329.2,236.1L329.5,236.7L328,239.1L328.3,240.4L327.6,243.9L326.7,246L326.9,247.4L325.2,250.3ZM421.8,94.6L422,96.3L422.7,97.5L422.3,100.1L419,101.9L416.9,101.5L414.8,99.9L415,98.4L414.2,97.5L417.8,95.7L420.9,95.2L421.8,94.6Z","x":278.2,"y":193.4},"36":{"n":"전남","k":"전남광주시","d":"M158.1,386.7L158.4,388.2L157.2,388.2L156.7,387.1L158.1,386.7ZM182.1,380.5L182.6,384.6L181.3,382.9L181.4,381.5L182.1,380.5ZM36.3,377.7L37.4,377.9L38,379.3L39.7,381.3L38.9,381.8L37.6,381.5L37.4,380.5L36.2,380L36.3,377.7ZM132.8,370.9L133.7,371.7L135.1,371.7L134.6,373.8L132.7,375.3L131.1,375.7L129.8,374.4L130.5,371.7L132.2,370.7L132.8,370.9ZM140.2,369.7L141.6,370.5L140.7,372.3L141.5,374.2L140.3,376.5L138.4,375.1L137.9,373.7L139.3,371.9L138.4,370.9L139.5,369.2L140.2,369.7ZM147,368.3L147.4,370L146.1,370.2L147,368.3ZM155.5,367.9L157.7,371.3L157.1,373L154.9,373.3L152.5,371.4L154.2,368.4L155.5,367.9ZM134,366.4L135.9,367L137.2,367.9L137.8,369L136.8,369.6L137.2,370.9L135.3,371.5L133.5,371L132.7,370.2L133.8,367.7L134,366.4ZM179.7,365.1L180.1,367L179.7,368.4L177.7,367.8L178.1,366.3L179.7,365.1ZM137.3,365.1L137.9,366.1L135.7,366.5L136.4,365.2L137.3,365.1ZM99,359.5L100,360.7L101.7,360.4L102.6,362.9L101.2,362.5L99.9,363.2L99.5,362.4L98.2,362.4L97.7,360.8L99,359.5ZM161.7,357.7L163.7,358.4L162.9,359.9L160.8,361L159.8,360L159.8,358.7L161.7,357.7ZM98.3,357.7L99.9,358.4L98.9,359.3L98.3,357.7ZM152,356.7L152.6,357.3L154,356.9L154.7,358L155.9,358.4L155,360.2L153.9,359.8L152.4,361.2L151.5,359.1L150,358.9L149.3,359.6L148.1,358.8L148.6,357.2L149.6,358.3L150.6,357.1L152,356.7ZM165,354.8L166.3,356.1L168.7,356.3L169.1,358.2L168.1,358.1L166,358.7L163.1,356.3L163.4,354.8L165,354.8ZM141.7,352.7L142.9,353L144.9,354.8L144.7,356L146,359.3L147.4,360L146.7,361.7L144.9,362.1L143.9,361.3L142.4,361.7L141.3,359.9L139.4,358.3L138.7,354.3L139.3,353.4L141.7,352.7ZM159,351.8L159.4,352.7L158.3,355.3L157.2,356.5L153.6,355.1L154.2,353.3L155.1,352.6L156.3,352.7L158.1,353.6L159,351.8ZM179,351.7L180,352.6L180.7,354.5L179.3,354L179.5,352.6L179,351.7ZM151.7,349.4L152.5,350.5L153.8,353.7L151.8,354.2L148.8,354.5L147.6,356.6L147.1,356.1L147.7,354.4L146.4,354L147,352.4L148.6,350.1L149.5,350.3L151.7,349.4ZM165.8,348.2L167,348.6L167.7,350.5L167.1,352.5L165.1,350.9L164.8,348.8L165.8,348.2ZM216.1,347.9L216.5,349.1L216.2,351.5L214.8,351.4L215.6,348.6L216.1,347.9ZM193.4,347L196,347.8L196.3,347.2L198.3,348.9L198.2,350.5L195.4,351.9L195.3,350.2L193.5,349.6L192.8,348.3L193.4,347ZM177.5,345.2L178.3,346.7L176.8,350.2L175.2,350.4L173.8,350L172.3,350.5L170.9,350.3L169.2,347.4L170.9,345.5L171.7,346.8L173.1,346.4L175.2,345.1L175.9,345.6L177.5,345.2ZM100.2,344.9L101.1,346.2L99,348.2L98.9,346.2L100.2,344.9ZM171.7,343.2L171.3,344.2L169.1,343.9L170.2,342.9L171.7,343.2ZM193.1,340.9L194.4,341.7L193.3,343.8L195.3,344L196,345.1L194.6,346L192.7,346.4L192.1,344.9L193.1,344.4L192.3,343.2L191.5,343.1L193.1,340.9ZM211.8,340.3L212.9,340.3L213.2,341.8L214.4,343.1L215.5,345.2L213.9,345.7L213.6,345L210.8,343.4L210,341.5L211.8,340.3ZM206.4,337.7L207.8,339L206.4,340.3L205.1,338.5L206.4,337.7ZM113,337.3L116.5,338.8L116.7,340.4L118.7,340.9L121.7,344.3L121,347.4L120.1,348.3L120.6,349.3L118.7,351.6L117.2,352.4L115.7,352.1L115.2,353.3L113.9,353.1L113.7,354.6L112.5,354.6L109.7,356.3L107.8,356.7L105.3,356.2L105.2,355L103.9,354.4L103.6,353.3L102.2,351.3L103.1,349.5L106,346.6L107.8,345.9L108.1,344.5L109.5,344L111.3,341.8L113.2,341.6L113.6,340.7L112.3,339L113,337.3ZM198.9,334.9L200.1,335.4L199.1,336.8L197.9,336.2L198.9,334.9ZM86.8,334L87.1,336.1L85.9,336.7L84.8,336.4L84.4,335.3L86.8,334ZM100.9,333.6L101.8,335.3L103.2,336L103.7,337.3L102.7,338.6L103.1,340.1L102,340.2L101.6,341.3L99.5,342.3L99.4,339.3L100.6,339.6L101.7,338.2L100.5,335.7L99.5,335.8L99.6,334.1L100.9,333.6ZM99.6,331.6L99.7,333.1L98.8,335.2L100.1,336.2L100.6,337.8L100,339.1L97.6,339.4L97,336L97,333.9L98.2,333.5L98.2,332.6L99.6,331.6ZM106.1,330.4L108.6,331.3L109,333.8L107.1,335.1L104.8,334.8L103.5,332.6L104.1,331.2L106.1,330.4ZM101.9,329.5L102.1,330.8L101.6,332.9L100.5,332L100.6,329.5L101.9,329.5ZM56.2,328.5L54.6,331.1L53.9,330.3L56.2,328.5ZM109.3,327.8L109.4,329.6L108.3,330.5L107,329.9L106.9,328.8L109.3,327.8ZM59.3,328.2L60.9,328.8L59.7,329.8L59.5,331.3L58.3,331.6L58.5,332.9L57.5,333.3L57.4,334.6L56,334.1L55.5,332.9L56.4,330.1L57.4,328.4L59.3,328.2ZM44,327.3L44.1,328.6L43.5,329.9L41.7,330.5L43.3,327.8L44,327.3ZM212.3,325.5L214.8,326.9L215.2,328.1L214.2,329.8L215.4,331.5L215.8,334L215.2,335.6L216.1,337.3L214.8,337.7L212.4,337.1L209.8,334.6L210.7,333.4L210.7,331.9L212.3,330.7L213,329.1L212.9,327.2L212.3,325.5ZM94.2,325.8L94.8,326.5L97.3,327.4L96.9,329.5L95.5,330L95.1,331.2L94.1,331.8L90.7,330.1L90.7,327.4L92.5,327.1L93.7,325.2L94.2,325.8ZM101.7,321.8L102.7,322.4L104.5,322L105.5,323.5L107.1,323.5L109.2,325.6L109.3,326.7L107.8,328.2L106,329.4L104.3,329.7L103.5,328.6L101.2,327.6L100.8,326.9L101.2,324.4L101.6,323.9L100.8,322.4L101.7,321.8ZM117.9,321.1L117.5,323.4L116.6,323L116.7,321.7L117.9,321.1ZM96.1,319.7L96.2,323.3L94.8,324L92.4,323.9L93.1,325.5L92.5,326.5L90.9,327.1L89.3,326.1L88.9,322.9L90.3,322L92.1,322L94.1,320.7L94.6,319.8L96.1,319.7ZM118.1,318.8L118.7,320.1L117.1,320.5L117.3,319L118.1,318.8ZM107.6,319.8L107.9,323.2L105.3,323.1L104.5,321.7L102.9,321.9L102.9,320.7L105.1,320.1L106.7,318.2L107.6,319.8ZM204.7,316.1L203.4,315.3L204.7,314.2L205.6,315.3L204.7,316.1ZM103.9,313.2L105.5,313.9L106.3,316.3L103.9,317.9L104.3,319.8L103,320.3L102.5,319.1L100.2,316L101.8,315.2L103.2,315.9L103.9,313.2ZM210.3,311.9L212.1,312.6L212.2,314.1L210.3,314.5L208.6,313.1L210.3,311.9ZM116,310L117,311.1L118.6,311.1L119.1,312.3L117.9,312.7L117.9,315L120,314.8L121,316.2L120,318.9L118.3,318.5L118.8,316.9L118.5,316.1L114.7,315.5L113.2,316.8L111.4,316L112.4,315.2L113.9,315.2L115,314.5L116.4,312.4L114.9,311L116,310ZM111.6,308.8L113.2,309.3L111.9,311.1L110.9,309.9L111.6,308.8ZM100.5,308.9L102.4,310L103.2,311.8L102.7,313.9L102,314.8L99.7,315.7L96.1,314.7L95.6,313.7L97.2,310.7L98.4,311.1L99,310.3L100.2,310.2L100.5,308.9ZM211.6,308L211.7,309.2L213.4,309.2L214.7,310.6L214.7,313L213.1,312.4L213,311.4L209.4,310.8L210.7,307.9L211.6,308ZM213.1,306.9L213.7,309.1L212.1,309L211.8,307.6L213.1,306.9ZM110.6,304.8L111.6,305.3L110.4,308.9L109.2,310.6L108.8,308.1L109.7,305.5L110.6,304.8ZM112.9,303.1L113.7,303.2L114.3,305.6L112.9,305.3L112.9,303.1ZM105.2,301.4L106.6,301.5L107.7,302.5L108.8,304.8L107.9,308.1L106.8,308.7L104.5,307.7L105.3,306.3L105.2,303.5L104,304L102.8,303.5L104,302.1L105.2,301.4ZM106.1,298.9L107.5,299.1L109.7,300.5L109.3,301.6L106.2,300.9L105.2,299.4L106.1,298.9ZM107.1,291.9L106,292.4L104.8,294.1L104.4,295.7L104.2,298.6L102.3,299.4L101.1,298.7L99.5,298.6L99.1,296.7L99.5,295.2L102,294.5L104.2,291.9L107.1,291.9ZM97.7,273.8L99,275.5L97.4,275.6L97.7,273.8ZM201,278.3L202.2,281.7L203.1,282.2L203.7,284.2L203.9,288.2L208.8,293L208.8,295.2L210.4,297L211.6,297.2L211.8,298.6L213.7,299.5L213.9,301.2L214.9,302.2L214.3,304.6L213.4,305.4L213.1,306.4L211,307.5L209.1,309.3L208.5,310.6L205.1,313L203.6,310.5L201.9,310.3L203.4,312.5L201.8,313.9L203.2,316L205.3,317.6L206.6,316.4L207.1,317L209,315.2L211.4,315.6L213.2,314.7L214.1,315.2L213.8,319L212.8,321.3L212.1,322L212.7,323L212.4,325.3L209.4,326.6L207.9,324.9L206.3,323.7L205.1,327L204.1,328.1L204,329.3L205.1,332.7L203.8,333.2L201.8,332.2L200.5,332.9L199.3,331.3L199.2,329.1L200.3,325.9L201.1,325.5L201.8,323.5L201.1,323.2L199.6,319.5L197.4,319.2L198.4,317.4L197.3,316L196.8,313.6L196,313.9L194,316.4L189.3,318L190.5,319.1L188.9,320.3L188.3,321.8L189.3,322.7L189,323.6L187.4,324.9L188.6,327.3L192.7,328.7L192.5,330.6L194.4,330.6L194.1,332L195,332.2L196.3,337.1L195,338.2L193,337.8L192.2,338.4L190,337.3L188.8,338L189.7,339.7L191.4,340.4L190.7,342.1L189.3,344.3L187.8,344.4L187.6,345.8L184.6,346.8L185.1,349.1L184,349.5L181.7,346.5L180.4,346.1L181.4,344.9L179.7,343.1L176.6,343L175.6,342L173.9,342.8L171.7,342.7L170.8,342.3L170.1,340.8L170.2,339.8L172.2,337.8L174.1,336.8L174.1,334.2L175.9,332.5L176.4,334.1L177.8,332.9L178.1,329.9L179.3,327.4L181.1,326.7L181.7,328.4L181.2,330.5L183.5,331.1L183.7,329.7L184.8,327.6L184.2,324L182.8,324.2L182.1,325.7L180.6,324.9L180,325.6L178.5,322.7L176.6,325.2L175.8,327.8L174.6,328.9L172,328.7L171.2,328.1L169.8,330.2L167.2,331.3L166.2,333L162.3,335.3L163.3,336L162.2,336.9L161.5,338.9L161.9,341.4L160.8,341.1L159.9,342.1L160.9,343.3L160.2,344.5L161.1,345.7L159.6,347.1L158.5,348.9L157.7,348.5L154.5,348.2L155.2,350.5L152.7,349L150.7,348.9L148.7,347.4L148.9,345.6L148.5,343.6L148.8,342L148.9,338.9L147.5,336.2L147.1,339.5L147.3,340.2L146.7,342.5L146.6,345.2L145.5,345.6L146,347L144.6,349.1L142.6,349.6L141.5,350.7L139.6,351.1L137.3,352.7L137.5,356.3L136.4,357.2L136.4,359.1L135.2,359.4L133.3,359.3L132.5,360.8L130.7,361.2L130.3,359.5L131.3,358.3L130.8,356.1L128.2,356.3L128.2,354.4L129.2,353.7L128.9,352.6L130.6,351.7L130,350.7L128.8,350L127.9,350.7L126.7,348.8L127.3,347.8L126.5,346.6L127.6,344.1L126.9,342L125,341L124.9,340.1L123,341L121.5,339.5L120.4,339.7L118.5,338.7L117.2,339.2L116.6,337.2L114.8,336.8L115.2,334L114.3,333.7L113.7,331.6L113.2,331.2L113.4,328.7L114.5,327.3L114.5,325.9L115.3,323.5L116.2,323.2L118.6,325.1L119.6,328L118.9,328.7L119,330.4L120.8,333.2L121.3,335L125.2,337.3L124.8,335.3L121.1,332.9L120.1,330.2L119.1,329.4L120.8,328.3L122.1,325.7L120.6,325.1L121.6,323.9L121.5,322.8L126.1,321.4L125.6,320.1L122.9,321.4L120.8,321.6L120.3,320.8L120.9,319L122.1,317L123.3,315.8L122.5,314.4L123,313.5L122.2,312.7L123.2,310.9L122.3,310.2L122,308L122.5,306.8L121.5,306L120.6,309.6L119.1,310.7L118.2,310.2L117.6,308.3L115.9,306.5L116.6,304.8L118.4,306L120.1,304.7L119.2,303.4L122.2,301.6L121.6,299.8L119.6,300.5L119.2,297.9L118.1,296.4L116.3,299.7L115.6,298.8L113.6,299.3L114.5,300.6L113.3,302.6L111.4,301.7L111.9,300L111.1,298.9L108.6,298.9L107,298.2L107.4,295.1L109,294.4L111.8,295.6L112.6,294.6L113.4,292L114.4,291.7L117.9,292.7L119.2,291.3L119.2,294.2L118.6,296.1L120.7,297.8L122.6,297.4L123.3,298.4L122.8,301L125.6,299.1L126.3,297.7L125.5,296.7L126.8,296.1L125.9,295L124.2,294.8L123.1,292.5L120.4,289.9L118.9,287.9L116.7,289L116.1,285L117,282.8L117.8,282.9L117.8,280L120.1,279.9L121.4,278.6L121.4,276.7L122.7,273.4L123.2,270.1L124.3,268.5L126,268.4L128.1,268.9L128.8,269.9L128.3,272L130.8,275L130.7,276.9L131.6,278.4L132.9,277.9L135.6,278.6L134.9,277.1L136.4,276.1L137.8,277.3L139.1,277.4L140.6,274.8L142.7,275L143.1,273.7L144.1,273.7L144.8,272.8L144.7,271.3L146.2,269L145.9,266.7L147,265.4L150.3,265.2L151.1,263.8L152.8,265.4L154,265.8L156.3,267.5L155.9,268.1L156.6,269.5L158,270.4L158.2,271.2L160.2,271.3L161.1,270.6L160.7,268.6L163.5,266.1L165,265.5L165.2,267.9L165.9,268.3L165.4,270.9L164.7,271.7L165.8,272.7L166.4,272.1L167.3,273.6L167,276.1L166.1,275.8L165.8,277.6L166.8,277.7L170.3,279.1L172.4,277.8L173.8,276.4L176,277.8L176.9,277.7L177.4,276L180,278.1L181.8,277.9L182.9,278.8L186.3,277.3L188.2,278.8L191.3,274.2L194,273.6L195.9,274.2L197.9,276L201,278.3ZM156.5,282.4L155.3,283.4L154.3,283.1L152,284.8L149.8,285.7L146.5,284.4L147,282.8L145.2,283L144.1,285L143.9,286.3L142.9,286.6L141.9,286L141.3,287.8L140.1,287.9L140.8,289.8L139.7,290.2L139.5,293.8L141.3,295L141.9,294.5L145.4,294.9L146.9,296.2L148,299.3L149.1,298.6L150.7,299.3L153.1,297.2L154.2,297.6L157.5,296.2L158.2,297.5L159.5,297.7L160.5,296.3L161.8,295.9L163.3,293.5L163.2,290.9L164.1,289.9L162.8,288.2L161,288.4L158.2,283.9L158.1,283L156.5,282.4ZM124.4,325L122.7,325L122.1,326.6L126.4,327.7L126.3,329.3L127.6,331.6L128.1,329.9L129.1,331.1L132.3,332L132.1,329.7L131.4,327.7L129.4,325.4L127.6,325.1L126.8,325.8L125.2,325.7L124.4,325Z","x":159.8,"y":308.5},"35":{"n":"전북","k":"전북","d":"M116.5,252.7L117.1,253.3L116.5,254.7L115.5,255.1L113.7,256.8L112.8,255.5L114.2,255.3L114.6,254.1L115.7,254L116.5,252.7ZM205,216L206.1,217L206.4,218.4L208.1,216.6L208.9,217L209.5,218.9L211.2,219L214.9,220.5L215.8,219.5L219.3,218.4L220.8,219.8L220.8,221.9L222,222.9L223,226.5L221.2,227.6L221.6,228.6L219.2,230.7L218.5,232.6L217.8,232.3L216.3,233.7L214.9,233.8L213.9,234.9L212.1,234.5L210.4,238.3L209.1,239L206.6,241.4L206.5,245.4L205.5,246.4L205.1,248.7L204.3,249.3L203.8,251L204.3,253L203.3,253.9L203.2,255.7L201.6,257.3L201.9,258.2L204.1,259.9L204.2,260.6L206,263.8L204.9,264.4L204.8,265.7L205.4,266.8L206.9,266.9L206.6,269.5L205.1,270.4L203.2,273.7L204,275.4L203.8,276.4L202,278.1L201,278.3L197.9,276L195.9,274.2L194,273.6L191.3,274.2L188.2,278.8L186.3,277.3L182.9,278.8L181.8,277.9L180,278.1L177.4,276L176.9,277.7L176,277.8L173.8,276.4L172.4,277.8L170.3,279.1L166.8,277.7L165.8,277.6L166.1,275.8L167,276.1L167.3,273.6L166.4,272.1L165.8,272.7L164.7,271.7L165.4,270.9L165.9,268.3L165.2,267.9L165,265.5L163.5,266.1L160.7,268.6L161.1,270.6L160.2,271.3L158.2,271.2L158,270.4L156.6,269.5L155.9,268.1L156.3,267.5L154,265.8L152.8,265.4L151.1,263.8L150.3,265.2L147,265.4L145.9,266.7L146.2,269L144.7,271.3L144.8,272.8L144.1,273.7L143.1,273.7L142.7,275L140.6,274.8L139.1,277.4L137.8,277.3L136.4,276.1L134.9,277.1L135.6,278.6L132.9,277.9L131.6,278.4L130.7,276.9L130.8,275L128.3,272L128.8,269.9L128.1,268.9L126,268.4L124.8,267.7L125.7,266.4L128.4,261.1L130.8,259.9L132.3,260.4L133.6,259.3L136.3,259.2L137.2,258L137.3,256.9L139.3,256.9L140.4,258.1L140.9,256L138.5,255L137.3,255.7L134.5,255.3L132.2,255.4L131.4,256.1L128.9,255.6L127.3,254.1L127.2,251.7L128.5,249.9L129.5,249.7L131.7,247.3L133.5,246.4L134.2,246.6L136.3,244.6L137.9,242.3L137.6,239L139,238.2L142.7,238.1L144.6,238.5L147.4,239.9L147.9,237.9L145,236.5L142.7,234.8L142.2,233.8L144.8,232.6L148.6,232.7L149.3,232L149.5,230.4L148.3,229.7L147.4,230.7L145.2,230.5L144.4,231L142.7,230.4L141.2,230.3L140.6,231.2L137.1,231L136.8,228.5L137.1,226.3L135.8,225.9L131.4,226.5L130.9,224L134,223.6L139,223.4L140.5,223L141.4,221.7L144.5,222L145.1,221.6L146,219.7L147.8,219L150.1,218.9L151.4,217.8L153.6,216.7L154.4,214.1L154.3,212.4L155.5,210.1L157.6,210.2L159.8,208.8L162,209.8L162.9,209.4L164.2,210.4L166,210L166.7,214L168.1,215.3L171.5,215.9L171.8,214.5L173.9,214.8L174.6,213.9L175.9,214.6L176.3,213.4L179,213.9L179.4,212.4L180.8,212.8L182.2,212.4L183,211.3L185.1,210.9L186.2,212.8L186.6,214.3L186.6,217.3L187.5,218.8L189.3,221L191,219.5L192.2,221.1L192.9,223L193.7,222.6L195,223.4L196.2,223.3L198.1,222.3L198.5,220.7L198.4,218.9L201.9,219.6L202.5,220.6L203.7,221L204.5,218.3L203.7,218.2L204.1,216.2L205,216Z","x":172.6,"y":245.0},"34":{"n":"충남","k":"충남","d":"M120,192.5L120.2,194.6L118.9,194.3L120,192.5ZM125,190L126.8,192.6L122.6,191.5L121.9,190.4L125,190ZM119,188.4L118.8,190.5L117.8,189.8L119,188.4ZM120.3,171.4L121.9,171.9L122.8,173.9L122.2,176.5L122.6,179.1L124.7,183.7L125.2,187.3L124.1,188.4L123.3,187.7L121.6,187.4L120.9,188L118.7,185.7L118,183.3L118.5,181.3L117.6,175.9L116.9,175L116.9,173.7L118.9,171.7L120.3,171.4ZM124.7,134.3L126.2,135.2L124.4,136L124.7,134.3ZM156.6,147.4L162.4,144.9L164.8,145.5L166.7,144.6L167.6,144.7L170.2,141.9L171.3,142.5L172.2,142L175.3,143.5L176.1,143.6L177.3,145.4L178.9,146.4L180.6,146.7L181.9,148.3L183.1,149L183,150.9L185,151.6L184.8,153.5L186.3,153.7L188,154.9L189.3,156.4L188.9,157.3L190,158.3L190,159.5L189,160.4L188.4,159.4L185,159.9L185.3,161.6L184.2,161.6L183.1,162.5L183.1,163.8L181.6,165L179.1,164.6L176.2,162.2L173.5,161.5L171.6,163.7L172.2,164.9L173.3,164.9L173.6,166L172.9,167.1L173.1,169.5L173,171.9L174.7,172.8L175.5,174L175.5,175.3L174.1,177.7L174.7,178.8L174,179.7L176.3,184L176,185.4L177.6,187L179.8,188.2L181.4,187.6L181.3,190.9L180.6,192L181.1,193L179.9,194.8L179.9,197.4L179.2,198.4L181.3,199.9L181.4,202.3L183.6,203.5L184.1,205L185.3,206.1L186.1,204.3L186.9,203.6L186.6,200L187.4,199.3L188.5,199.9L188.3,201.1L189.3,202.5L189.8,204.2L192,205.7L193.8,204L193.7,203.3L195.4,202.1L197.1,201.9L197.9,201.2L199.1,202L201.1,202.5L202.3,203.8L202,205.6L202.6,208.4L201.8,210.7L203.7,213L203.7,214L205,216L204.1,216.2L203.7,218.2L204.5,218.3L203.7,221L202.5,220.6L201.9,219.6L198.4,218.9L198.5,220.7L198.1,222.3L196.2,223.3L195,223.4L193.7,222.6L192.9,223L192.2,221.1L191,219.5L189.3,221L187.5,218.8L186.6,217.3L186.6,214.3L186.2,212.8L185.1,210.9L183,211.3L182.2,212.4L180.8,212.8L179.4,212.4L179,213.9L176.3,213.4L175.9,214.6L174.6,213.9L173.9,214.8L171.8,214.5L171.5,215.9L168.1,215.3L166.7,214L166,210L164.2,210.4L162.9,209.4L162,209.8L159.8,208.8L157.6,210.2L155.5,210.1L154.3,212.4L154.4,214.1L153.6,216.7L151.4,217.8L150.1,218.9L147.8,219L146,219.7L145.1,221.6L140.2,220.7L140.6,219L139.1,217.1L138.3,217.1L138.3,214L136.5,212.7L134.6,210.3L133.4,211L132,209.5L130.3,209.2L131.1,206.4L132.3,205.5L131.5,203.5L131.5,202L132.6,200L131.3,197.3L130.7,197L129.7,195L132.9,193.1L130.1,190.5L128.2,190.2L128.7,187.8L129.3,186.6L128.3,184.5L127.7,180.4L128.5,179.3L127,177.5L126,173.6L126.3,172.7L127.9,172L127.8,171L126.6,170.3L127.4,168L126.9,167.1L125.6,166.9L125.8,168.8L124.4,172.4L123.6,172.2L122.5,170.9L120.5,170.2L120.3,166.8L118.9,166.8L119.4,169.2L119.9,170.3L117.6,172.7L115.7,173.8L115,172.8L115.2,170.9L116,170L115.3,167.2L113.8,166.4L113.7,164.5L114.4,163.8L114.3,162.1L113.1,162.8L111.5,164.8L110.4,164.9L109.4,166.3L107.8,166L105,166.8L104.9,165.2L106.1,165.3L106,163.9L107.7,162.7L110.1,163.7L111,162.4L109.8,162.1L108.6,159.9L107.3,159.5L106.1,160.1L106.4,161.7L105.3,162.7L104.4,162L105.2,160.9L103.1,158.2L104.9,158.1L105.8,156.9L106.8,153.9L106,152.8L107.2,152.2L108,153.1L109.2,152L108.8,150.5L110.2,147.8L112.8,146.9L112.4,148.8L111,149.4L112.4,150.8L113.1,149.5L114.2,149.2L115.2,147.6L115.8,145.4L115.2,142.6L116.8,141.8L117.1,143.3L116.4,144.2L116.4,146L117.6,147.4L117.6,148.5L115.9,152.5L117.4,152.8L115,154.6L116,155.3L118.7,154.6L117.6,153L117.8,151.4L119,152.1L120.4,151.9L121,150.7L120.5,149.7L122.6,148.4L123.5,147.2L121.6,144.2L118.5,142.9L118.8,141.7L117.9,140.2L121.2,138.7L124.6,138.4L126.2,139.1L128,142.2L128.6,141L126.4,137.5L129.4,134.3L130.8,134.8L131.4,136.1L136,138.3L138.8,139.8L143.1,139.7L144,140.2L148.1,141.6L148.1,142.3L149.5,145.8L150.2,145.8L150.5,148.1L151.2,148.9L151.5,151L152.6,149.7L154.8,148.8L156.8,148.6L156.6,147.4Z","x":153.1,"y":178.1},"33":{"n":"충북","k":"충북","d":"M272.3,134.3L270.8,136.4L267.8,136L266.5,137.1L266.9,138.3L265.1,140.2L263.2,140.7L263.1,141.5L259.7,143.9L259.5,145L258.3,145.5L258.2,147.7L257.2,149.8L258.7,150.7L258.8,152L256.9,155.1L254.3,154.9L253.4,156L251.2,154.6L250.3,154.8L248.7,153.2L247.8,151.4L245.1,150.1L244.5,152.1L243.2,152.1L243.5,154.8L240,154.4L238.3,153.2L236.5,154.5L236.1,155.6L234.6,155.7L232.9,154.7L232.7,156.6L231.2,160.3L233.6,162.5L233.7,163.6L232.2,163.6L230.5,162.1L229.2,162.9L228.1,162.8L226.4,161.2L225.6,162.7L224.5,163.7L224.5,164.8L221.5,165L224.5,167.1L224.9,168.2L224.5,171L221.7,170L220.7,167.9L219.9,169.6L218.9,169.7L219,171.4L217.3,171.4L215.6,173.1L217.3,174.8L219.8,175L220.6,176.1L220.6,177.5L222.4,178.6L222.8,180L221.1,182.2L221.2,183.8L220.6,185.8L221.2,187.1L220.6,188.4L221.8,192.3L221.1,193.4L219.2,194.5L218.5,196.3L219.2,199L221,199.1L221.9,197.7L224.4,198.8L225.6,200.6L226.9,201.1L227.8,200L229.7,199.3L232.1,200.6L231,201.9L232.4,204L232.5,205.2L231.6,205.7L229.9,204.5L228.1,205.2L227.4,206.2L228.7,209.1L228.2,211.1L226.8,211.9L226.2,213.9L226.5,216L224.8,217.5L223.5,217.2L222.6,218.4L220.8,219.8L219.3,218.4L215.8,219.5L214.9,220.5L211.2,219L209.5,218.9L208.9,217L208.1,216.6L206.4,218.4L206.1,217L205,216L203.7,214L203.7,213L201.8,210.7L202.6,208.4L202,205.6L202.3,203.8L201.1,202.5L199.1,202L197.9,201.2L197.1,201.9L195.4,202.1L194.9,200.4L195.7,198.1L195.9,194.3L197.6,191.4L197.5,189.9L199.5,188.9L198.7,187.1L196.9,187L196,188.2L195.1,186.2L196,184.8L194.5,184.1L192.7,184.7L191.6,184.2L189.4,184.3L189.5,182L188.9,181.3L189.7,181.1L189.8,178.7L189.3,177.3L188.1,177.2L187.4,175.7L185,175.5L184.2,174L183.1,173.8L182.6,171.2L181.2,169.6L181.7,168L182.6,167.6L183.1,165.7L181.6,165L183.1,163.8L183.1,162.5L184.2,161.6L185.3,161.6L185,159.9L188.4,159.4L189,160.4L190,159.5L190,158.3L188.9,157.3L189.3,156.4L188,154.9L186.3,153.7L184.8,153.5L185,151.6L183,150.9L183.1,149L181.9,148.3L183.2,145.4L185.5,144.2L185.9,143.5L187.8,143.6L189.3,142.3L188.2,140.9L188.8,139.8L191.2,139.5L193.1,137.9L193,136.1L194.9,135.2L195.8,135.7L196.9,134.9L199.3,136L200.3,135.8L200.2,134.5L202.5,132.6L204.5,131.7L205,128.1L208.2,128.6L210.3,124.6L210.9,124.6L211.6,122.4L212.3,121.9L212,122.4L212.7,125.2L213.6,126.7L215,127.8L216.7,127.6L219.8,126.8L220.6,126.2L222.5,127.2L223.8,126.1L224.8,124.2L223.8,121.1L225.6,119.4L228,118.5L230.3,119.6L230.3,120.5L231.6,122L231,123.1L231.6,124.2L234.2,123.7L236.4,122.6L237.3,121.5L239.3,122L240.5,121.7L240.6,120.6L242.3,119.2L243.7,119.9L244.2,120.9L245.8,120.9L246.9,122.6L249.9,121.3L251.1,122L250.6,123.5L247.3,125.5L246.6,126.5L247.2,127.6L248.5,128.3L251,127.3L251.4,126.7L255.6,127.6L255.3,129.1L257.1,130.4L260.3,130.6L261.3,129.8L263,130.3L263.2,131.2L264.7,132.3L266.3,132.2L268.3,133.2L270.7,133.5L272.3,134.3Z","x":217.8,"y":161.1},"32":{"n":"강원","k":"강원","d":"M319.5,127.6L317.9,127.7L315.5,129.1L314.9,130.3L313.4,130L313,131.2L311.9,131.8L310.3,133.6L310.8,136L308.3,136.3L304.7,132.9L301.7,131.4L300.4,132L299.7,134.1L294.2,132.7L292.7,133.3L291.7,131.8L290.2,132.1L288.5,136L287.1,136L285.2,135.4L283.9,133.2L282.7,133.3L281.1,132.4L279.8,134.4L278.9,134.9L279.6,136.7L278.9,137.3L277.8,136.3L275.5,136.3L274.7,135.3L272.3,134.3L270.7,133.5L268.3,133.2L266.3,132.2L264.7,132.3L263.2,131.2L263,130.3L261.3,129.8L260.3,130.6L257.1,130.4L255.3,129.1L255.6,127.6L251.4,126.7L251,127.3L248.5,128.3L247.2,127.6L246.6,126.5L247.3,125.5L250.6,123.5L251.1,122L249.9,121.3L246.9,122.6L245.8,120.9L244.2,120.9L243.7,119.9L242.3,119.2L240.6,120.6L240.5,121.7L239.3,122L237.3,121.5L236.4,122.6L234.2,123.7L231.6,124.2L231,123.1L231.6,122L230.3,120.5L230.3,119.6L228,118.5L225.6,119.4L223.8,121.1L224.8,124.2L223.8,126.1L222.5,127.2L220.6,126.2L219.8,126.8L216.7,127.6L215,127.8L213.6,126.7L212.7,125.2L212,122.4L212.3,121.9L212.4,119.3L213,118.5L212.7,115.2L213.7,114.4L213.1,112.6L213.1,109.5L214.2,109.2L214.3,107.7L215.4,104.8L216,104.4L215.5,101.6L214.1,99.3L214,98.1L216.2,95.8L218.6,95.4L219,94.3L216.6,93.3L215.3,91.6L213.5,91.8L212.7,91.1L209.7,91.5L208.9,90.4L206,88.6L204.3,86.9L202.6,86.2L201.1,87.7L199.8,88.1L198.3,86.9L199.3,85.4L199.2,83.4L200,80.5L198.6,80.7L196.4,79.7L198.8,77.3L197.3,74.7L198.2,73.3L197.5,72.1L198,70.6L200,69.5L201.4,67.8L202.6,67.9L203.7,65.3L203.4,62.6L202.7,61.3L198.8,60.2L199,59.4L198.5,57.6L195.9,57.7L194,57.1L193.1,56.3L192.1,52.8L192.3,51.8L191.9,48.8L191.3,48.2L190.1,49.3L189.4,48.4L188.1,48.2L184,49.8L183.3,48.1L181.5,48.1L181,46.4L181.7,45.1L181.9,43.1L180.7,42.7L179.6,44.2L177.5,45.6L175.3,44.4L174.6,42.5L173.7,41.3L173.9,40.1L173.5,38.6L172.5,37.7L171.3,38.6L170,37.8L170.2,35.9L169.9,33.7L171.8,32.2L172.2,30.6L173.2,30.2L174.7,31.6L175.7,31.5L178.8,29.8L179.9,30.4L182.2,30.8L183.3,31.6L185.1,30.4L185.8,30.6L188.4,29.7L190.8,30.2L192.5,31.6L194.2,31.5L195,32.7L196.4,32.7L198.6,31L201.7,29.7L202.9,29.7L205,30.6L208.5,30.3L209.1,29.5L211.1,29.9L212.2,29.1L214.3,28.6L215.9,31L218.6,30.6L221.3,29.4L224.1,30L227.5,31.3L233.2,31.9L239,28.8L243.3,26.3L245.1,24.6L245.5,23.8L247.7,21.9L249,18.9L249.9,11.3L249.6,9.1L250.3,7.6L252.3,7.3L255.4,11.1L256,13.2L257.1,14.8L257.1,16.1L258.2,18.5L260.1,20.6L259.3,21L259.4,22.4L260.3,24L263.2,27.1L263.9,29.9L265.6,31.9L266.8,35.6L268.2,37.8L267.9,38.7L268.6,41.4L269.4,42.6L269.5,45.2L271.2,48.1L273.3,50.1L274,52.2L275.6,54.3L277.2,55.7L277.8,57.2L280.3,61.3L281.5,62.1L281.5,63L284.4,66L284.1,67.1L287.2,70.8L287.4,71.6L294.5,79L296.3,81.5L299.1,84.2L299.2,85.4L298.3,86.9L299,88.7L303.1,92.4L303.4,93.9L302.9,95.4L303.5,96.9L306,100.5L307.8,102.3L308.5,105.5L310,107.1L312,108.4L312,109.8L313.1,111.5L313.3,113.2L315.4,114.7L315.3,115.6L317.2,116.6L317.1,117.8L319,120.3L318,121.1L318.4,122.2L317.9,123.7L318,125.1L319.5,127.6Z","x":248.7,"y":79.8},"31":{"n":"경기","k":"경기","d":"M136.7,114.3L135.1,115.4L134.2,116.7L135.9,118.1L136.7,118.1L137.6,120.2L139.5,121.1L139.2,122.3L136.9,121.7L136.3,122.6L135.1,121.5L134,122.9L132.4,122.7L132.3,121.2L133.5,119.8L133.7,118.6L132.7,116.7L134,116.6L134.7,115.4L136.7,114.3ZM212.3,121.9L211.6,122.4L210.9,124.6L210.3,124.6L208.2,128.6L205,128.1L204.5,131.7L202.5,132.6L200.2,134.5L200.3,135.8L199.3,136L196.9,134.9L195.8,135.7L194.9,135.2L193,136.1L193.1,137.9L191.2,139.5L188.8,139.8L188.2,140.9L189.3,142.3L187.8,143.6L185.9,143.5L185.5,144.2L183.2,145.4L181.9,148.3L180.6,146.7L178.9,146.4L177.3,145.4L176.1,143.6L175.3,143.5L172.2,142L171.3,142.5L170.2,141.9L167.6,144.7L166.7,144.6L164.8,145.5L162.4,144.9L156.6,147.4L156.3,145.7L155.2,144.9L153.7,145.2L153.5,143.8L152.5,143L151.1,140.7L151,140L149.2,139L148.7,137.2L146.2,137.2L146,135.6L146.8,134.1L147.4,131.2L146.7,130.6L147.3,129.1L149.1,129.1L149.7,127.2L148.8,125.3L147.9,126.1L145.9,126.1L144.6,128.3L142,130.1L141,128.3L141.6,127.4L140.2,126.3L140.5,122.5L141.3,121.3L140.4,120.2L141.9,118.1L145,119.1L146.5,118.7L148.7,119.6L148.7,117.7L151.1,115.9L149.7,115.3L147.6,115.9L144.5,114.8L144.3,113.9L142.3,112.3L142,111L142.8,110.5L145.2,107.2L146.3,105L147.3,104.6L148,102.7L147.3,101L145.6,99.7L145.8,97.5L146.8,97.3L147.3,94.2L147.5,94.6L150.9,95.3L151.3,96.4L150.4,99.2L150.9,100.6L152,100.6L153.9,99.1L156.2,104L157.8,102.9L158.7,103.9L160.2,103.5L162.9,101.3L163.4,102.3L165.1,102.2L165,103.5L166.1,104.5L167,104.5L169.2,102L170.5,101.7L172.4,100.5L173.4,98.6L172,97.9L173.5,94.9L174.5,94.8L174.7,93.6L174.2,92.1L169.4,93.7L169.4,91.8L170.5,90.1L169.8,86.8L168.8,86.3L169,83.1L168.1,82.5L166,83.2L163.7,82.1L163.2,83.5L162.2,84.1L161.3,85.9L161.7,87.4L161,87.9L159.2,85.6L156.9,86.8L156.1,89.4L156.2,90.8L154.4,92.1L152.8,92.4L150.8,91.2L149.8,90.1L149,91.9L145.7,91L144.4,91.1L142.7,89L139.9,87.3L138.5,88.1L138,89.9L136.7,90.1L134.3,91.4L133.1,89.7L132.8,88.2L131.4,86.1L131.8,85L131,84.2L131.3,82L130.7,81.2L131.2,79.1L131.3,78.3L130.5,76.7L131.9,76.3L133.2,76.6L133.9,77.6L136.8,77.9L138.7,75.8L140.3,74.8L141,71.5L140.1,70.8L142.2,68.5L140.9,66.9L141.3,66L140.5,64.1L141,61.3L142.1,62.2L143.7,62.5L145.7,61.6L145.4,59.9L147,58.9L148.1,59L149.2,58.1L151.4,58.2L150.9,56.7L151.5,54.9L153,55L154.2,56.1L154.7,54.4L155.6,53.4L155.6,51.5L153.8,51L152.7,49.8L151.2,51.2L150.8,50.4L149.1,50.9L148.4,49.5L146,47.1L147.4,44.9L151.1,41.4L154.2,39.3L155.7,40.9L157.7,40.9L159.5,40.4L160.3,41.4L161.6,40.2L161,38.4L162.1,38.2L164.4,36.5L167.3,35.4L169.9,33.7L170.2,35.9L170,37.8L171.3,38.6L172.5,37.7L173.5,38.6L173.9,40.1L173.7,41.3L174.6,42.5L175.3,44.4L177.5,45.6L179.6,44.2L180.7,42.7L181.9,43.1L181.7,45.1L181,46.4L181.5,48.1L183.3,48.1L184,49.8L188.1,48.2L189.4,48.4L190.1,49.3L191.3,48.2L191.9,48.8L192.3,51.8L192.1,52.8L193.1,56.3L194,57.1L195.9,57.7L198.5,57.6L199,59.4L198.8,60.2L202.7,61.3L203.4,62.6L203.7,65.3L202.6,67.9L201.4,67.8L200,69.5L198,70.6L197.5,72.1L198.2,73.3L197.3,74.7L198.8,77.3L196.4,79.7L198.6,80.7L200,80.5L199.2,83.4L199.3,85.4L198.3,86.9L199.8,88.1L201.1,87.7L202.6,86.2L204.3,86.9L206,88.6L208.9,90.4L209.7,91.5L212.7,91.1L213.5,91.8L215.3,91.6L216.6,93.3L219,94.3L218.6,95.4L216.2,95.8L214,98.1L214.1,99.3L215.5,101.6L216,104.4L215.4,104.8L214.3,107.7L214.2,109.2L213.1,109.5L213.1,112.6L213.7,114.4L212.7,115.2L213,118.5L212.4,119.3L212.3,121.9Z","x":174.5,"y":94.7},"29":{"n":"세종","k":"세종","d":"M181.6,165L183.1,165.7L182.6,167.6L181.7,168L181.2,169.6L182.6,171.2L183.1,173.8L184.2,174L185,175.5L187.4,175.7L188.1,177.2L189.3,177.3L189.8,178.7L189.7,181.1L188.9,181.3L188,180.6L186.5,181.8L186.6,183.1L186.1,184.9L184.3,187L182.2,187L181.4,187.6L179.8,188.2L177.6,187L176,185.4L176.3,184L174,179.7L174.7,178.8L174.1,177.7L175.5,175.3L175.5,174L174.7,172.8L173,171.9L173.1,169.5L172.9,167.1L173.6,166L173.3,164.9L172.2,164.9L171.6,163.7L173.5,161.5L176.2,162.2L179.1,164.6L181.6,165Z","x":179.8,"y":175.7},"26":{"n":"울산","k":"울산","d":"M325.2,250.3L324.6,251.9L326.1,254.1L326.2,255.6L325.4,256.8L325.8,257.8L324.9,260.8L324.5,263.8L320.9,264.7L318.6,266.9L319.6,267.4L319.4,270L318.3,272.8L319.2,274.5L316.8,275.3L315.6,276.6L313.9,275.6L314.2,273.9L313,272L309.8,272.6L308.8,271.8L309.9,270.1L308.4,267.6L307.2,268.2L306,268L304.6,266.8L302.6,264.3L302.4,263.1L296.9,260.6L295,260.3L293.4,257.7L295.1,257L296.7,255.7L297.1,254.4L296.8,253.2L295.6,252.8L298.5,250.3L300.3,251.2L299.9,249.6L300,247.8L301.3,246.1L304.3,245.3L305,244.2L306,245L309.1,244.5L310.9,246L312.2,246.1L312.8,246.9L312.2,249L312.6,250L315.4,250.5L318.8,247.9L322.7,249.2L325.2,250.3Z","x":311.2,"y":258.3},"25":{"n":"대전","k":"대전","d":"M195.4,202.1L193.7,203.3L193.8,204L192,205.7L189.8,204.2L189.3,202.5L188.3,201.1L188.5,199.9L187.4,199.3L186.6,200L186.9,203.6L186.1,204.3L185.3,206.1L184.1,205L183.6,203.5L181.4,202.3L181.3,199.9L179.2,198.4L179.9,197.4L179.9,194.8L181.1,193L180.6,192L181.3,190.9L181.4,187.6L182.2,187L184.3,187L186.1,184.9L186.6,183.1L186.5,181.8L188,180.6L188.9,181.3L189.5,182L189.4,184.3L191.6,184.2L192.7,184.7L194.5,184.1L196,184.8L195.1,186.2L196,188.2L196.9,187L198.7,187.1L199.5,188.9L197.5,189.9L197.6,191.4L195.9,194.3L195.7,198.1L194.9,200.4L195.4,202.1Z","x":188.8,"y":193.8},"24":{"n":"광주","k":"전남광주시","d":"M156.5,282.4L158.1,283L158.2,283.9L161,288.4L162.8,288.2L164.1,289.9L163.2,290.9L163.3,293.5L161.8,295.9L160.5,296.3L159.5,297.7L158.2,297.5L157.5,296.2L154.2,297.6L153.1,297.2L150.7,299.3L149.1,298.6L148,299.3L146.9,296.2L145.4,294.9L141.9,294.5L141.3,295L139.5,293.8L139.7,290.2L140.8,289.8L140.1,287.9L141.3,287.8L141.9,286L142.9,286.6L143.9,286.3L144.1,285L145.2,283L147,282.8L146.5,284.4L149.8,285.7L152,284.8L154.3,283.1L155.3,283.4L156.5,282.4Z","x":151.8,"y":290.9},"23":{"n":"인천","k":"인천","d":"M101.6,130.7L102.2,131.8L101.3,132.8L100.3,131.8L101.6,130.7ZM102.8,124.3L103.8,125.6L102.6,125.9L102.8,124.3ZM115.4,117.3L117.4,118.1L116.5,118.9L115,118L115.4,117.3ZM103.5,117.2L104.2,118.5L105.9,120.1L107,120.3L105.8,122.1L104.1,122.5L103.8,121.4L102.4,120.8L102.3,119.4L103.5,117.2ZM127.6,116L128.8,116.4L129.6,118.5L128.3,119.1L126.7,121.1L124.9,120.4L125.4,117.3L127.6,116ZM123.6,105.9L125.6,108L125.2,109.3L123.7,109.6L122.8,106.7L123.6,105.9ZM134.7,98.5L135.1,99.5L133.9,100.3L132.3,100.4L130,101.4L129.2,102.9L125.6,105.1L124.2,105.1L123.9,104.2L122.6,103.1L121,102.9L119.9,101.3L121.1,100.9L125,98.3L127.1,98.7L128.4,98.3L129.4,96L131.2,96.4L133.8,97.4L134.7,98.5ZM126.9,95L127.8,95.6L127.3,97.7L125,96.5L126.9,95ZM116.8,93.7L120.3,96.1L118.1,96.4L118.1,95.3L116.8,93.7ZM149,91.9L147.3,94.2L146.8,97.3L145.8,97.5L145.6,99.7L147.3,101L148,102.7L147.3,104.6L146.3,105L145.2,107.2L144.7,107.8L140.2,111.5L137.3,111.5L136.9,109L136,108.1L136,104.5L135.7,101.6L136.4,98.9L136.3,96.3L136.5,94.2L135.7,93.8L134.3,91.4L136.7,90.1L138,89.9L138.5,88.1L139.9,87.3L142.7,89L144.4,91.1L145.7,91L149,91.9ZM111.8,85.8L113.2,86L112.6,87.9L111.3,86.4L111.8,85.8ZM77.5,83.9L77.1,85L75.3,86L75.3,83.8L77.5,83.9ZM109.3,83.1L110.3,84.9L109.9,85.8L108.1,84.7L109.3,83.1ZM118.1,78.1L117.6,80.9L119.3,82.3L121,82.6L121.3,84.9L119.1,86.9L117.9,87L118,85.3L117.4,83.7L115.2,82.5L114.2,81.5L115.2,80.8L115.5,78.6L118.1,78.1ZM114,72.7L115.8,73.7L118.1,73.6L118.6,74.1L117.3,76.1L115.7,76.9L114.3,76.5L112.8,76.9L111.4,77.9L110.1,76.6L111.1,74.8L111.1,73.6L112,72.7L114,72.7ZM131.2,79.1L130.7,81.2L131.3,82L131,84.2L131.8,85L131.4,86.1L131.5,87.3L132.6,90L131.1,90.7L130.6,92.1L129.5,91.2L128.2,91.8L127.7,90.6L125.2,91L123.1,90.9L121.4,89.6L121,87.7L123.2,86.3L122,83L119.7,81.8L119.1,80.5L119,78.3L119.9,77.4L119.5,74.7L121,73.6L122.5,71.9L125.3,71.5L127.2,73.6L130,75.4L130.3,77L131.2,79.1ZM10.5,70.2L11.5,70.2L11.4,72.7L10.9,73.5L9,73.6L8.7,72.2L10.5,70.2ZM9.1,59.1L10.5,58.9L12,59.4L12.1,61.4L10.6,62.2L9.8,64.5L5.9,63.9L4.2,60.9L4.4,59.5L6,60.2L9.1,59.1Z","x":141.2,"y":99.3},"22":{"n":"대구","k":"대구","d":"M263.9,247.7L262.8,248.3L262.5,251.2L261.2,251.5L258.6,251.3L257.6,252.6L254.3,253.9L253.6,253.5L254.6,253.5L255.7,251L254.3,249.9L252.6,247.8L252.3,246L252.9,245.6L256.7,246.8L257.8,246L257.7,244.2L255.1,242.5L254.7,241.1L256,238.3L256.9,237.3L260.1,237.4L260.7,235.8L259.5,234.7L257.1,233.8L254.9,233.9L254.6,232.7L255.8,230.7L256.8,228.1L258.3,227L260.6,226.9L260,229.3L260.6,230.2L261.7,230.2L263.7,228.4L264.5,226.6L264,223.6L265.9,224.1L268.1,223.4L270,221.1L274.8,220.4L277.2,221.3L277.5,222.9L278.5,224L278,225.2L278.4,226.2L278,227.5L279.2,228.6L279.6,231.2L278.9,233.4L276,235.9L276.5,237.6L274.3,238.9L275.2,241.5L274.9,243.6L274.4,244.5L273.1,244.6L271.3,245.8L270.4,246L269.5,244.2L269.9,243.2L267.5,243L265.1,244.7L263.9,247.7Z","x":266.5,"y":235.7},"21":{"n":"부산","k":"부산","d":"M315.6,276.6L313,277.5L312.6,280.6L311.5,282L312.2,283.4L310.8,286.1L310.3,288.4L308.6,289L308.2,290.4L304.4,291L303.4,292.7L303.8,294.6L303.5,295.5L301.6,295.5L299.8,294.8L299.7,293.6L298.7,293.5L298.1,294.8L299.9,295.8L300.7,297.8L301.7,298.7L300.9,299.5L297.7,296.7L296.8,298.5L295.4,299.7L294.2,299.7L293.2,300.9L292.1,297.3L290.1,296.6L289.5,297.1L284.4,297.1L285.4,299.4L285.4,300.9L284.5,302.6L282.5,302L282.9,300.4L281.9,299.2L283.5,298.7L284.1,297.7L283.6,295.6L284.9,294.9L284.2,293L282.2,292L281.7,290.7L285,290.7L286.5,290L287.5,288.7L286.8,287.1L287.7,286.1L290.3,285.9L295.2,284.4L296.2,281.2L298.7,280.7L299.3,279.4L300.2,279.9L301.3,278.8L302.8,278.3L303.8,275.4L305.2,273.8L306.9,274.8L308.2,274.1L308.8,271.8L309.8,272.6L313,272L314.2,273.9L313.9,275.6L315.6,276.6Z","x":299.4,"y":287.3},"11":{"n":"서울","k":"서울","d":"M147.3,94.2L149,91.9L149.8,90.1L150.8,91.2L152.8,92.4L154.4,92.1L156.2,90.8L156.1,89.4L156.9,86.8L159.2,85.6L161,87.9L161.7,87.4L161.3,85.9L162.2,84.1L163.2,83.5L163.7,82.1L166,83.2L168.1,82.5L169,83.1L168.8,86.3L169.8,86.8L170.5,90.1L169.4,91.8L169.4,93.7L174.2,92.1L174.7,93.6L174.5,94.8L173.5,94.9L172,97.9L173.4,98.6L172.4,100.5L170.5,101.7L169.2,102L167,104.5L166.1,104.5L165,103.5L165.1,102.2L163.4,102.3L162.9,101.3L160.2,103.5L158.7,103.9L157.8,102.9L156.2,104L153.9,99.1L152,100.6L150.9,100.6L150.4,99.2L151.3,96.4L150.9,95.3L147.5,94.6L147.3,94.2Z","x":162.2,"y":94.4}};
+const latestMonth=MONTH_KEYS.filter(k=>hasData.has(k)).pop();
+const DATA_YEAR=2026;
+let mapMode='rev', mapSel=null;
+const LBL={ '울산':[20,8,'start',1],'서울':[-24,-30,'end',1],'인천':[-22,12,'end',1],'대전':[16,2,'start',1],'대구':[16,-4,'start',1],'부산':[16,6,'start',1],'광주':[-18,10,'end',1] };
+function mapVal(mk,key){
+  const cur=monthlyData[mk]?.[key]??null, prev=prevVal(mk,key);
+  const g=(cur!=null&&prev!=null)?growth(cur,prev):null;
+  return {cur,prev,g};
+}
+function mapRegionKeys(){ return [...new Set(Object.values(KR_MAP).map(o=>o.k).filter(Boolean))]; }
+function renderMap(mk){
+  const svg=document.getElementById('krMap');
+  const mn=MONTHS[MONTH_KEYS.indexOf(mk)];
+  const keys=mapRegionKeys(); const V={}; keys.forEach(k=>V[k]=mapVal(mk,k));
+  const autoRev=mapMode==='growth'&&NO_COMPARE.has(mk);
+  const growthMode=mapMode==='growth'&&!autoRev;
+  const metric=k=>growthMode?V[k].g:V[k].cur;
+  const have=keys.filter(k=>metric(k)!=null);
+  const maxAbs=growthMode?Math.max(0.05,...have.map(k=>Math.abs(V[k].g))):0;
+  const maxRev=Math.max(1,...keys.map(k=>V[k].cur||0));
+  const style=k=>{
+    const m=metric(k); if(m==null) return null;
+    if(growthMode){const a=0.28+0.62*Math.min(1,Math.abs(m)/maxAbs); return `fill:var(${m>=0?'--up':'--down'});fill-opacity:${a.toFixed(2)}`;}
+    return `fill:var(--accent);fill-opacity:${(0.22+0.68*Math.sqrt(m/maxRev)).toFixed(2)}`;
+  };
+  const fmtV=k=>{const m=metric(k); if(m==null) return '–'; return growthMode?fmtG(m).text:m.toLocaleString()+'억';};
+  let s='';
+  const order=Object.keys(KR_MAP).sort((a,b)=>({'31':0}[a]??1)-({'31':0}[b]??1));
+  order.forEach(code=>{
+    const o=KR_MAP[code], k=o.k, st=k?style(k):null;
+    const live=!!(k&&st);
+    const cls='rg'+(live?'':' nd')+(live&&mapSel===k?' sel':'');
+    const lab=`${o.n} ${live?fmtV(k):'데이터 업데이트 예정'}`;
+    s+=`<g class="${cls}" data-key="${live?k:''}" ${live?`tabindex="0" role="button" aria-label="${lab}"`:'aria-hidden="true"'}><path d="${o.d}" fill-rule="evenodd"${st?` style="${st}"`:''}/></g>`;
+  });
+  order.forEach(code=>{
+    const o=KR_MAP[code]; const k=o.k;
+    const off=LBL[o.n]||[0,0,'middle'];
+    if(o.n==='광주') return;
+    const x=o.x+off[0], y=o.y+off[1];
+    if(off[0]||off[1]) s+=`<path class="lead-line" d="M${o.x},${o.y}L${x},${y}"/>`;
+    const nm=o.n==='전남'?'전남·광주':o.n;
+    s+=`<text x="${x}" y="${y-(k&&metric(k)!=null?2:0)}" text-anchor="${off[2]}"${k&&metric(k)!=null?'':' style="font-weight:400;fill:var(--text-sub)"'}>${nm}</text>`;
+    if(k&&metric(k)!=null) s+=`<text class="v" x="${x}" y="${y+10}" text-anchor="${off[2]}">${fmtV(k)}</text>`;
+  });
+  svg.innerHTML=s;
+  svg.querySelectorAll('.rg[data-key]').forEach(g=>{
+    const k=g.dataset.key; if(!k) return;
+    g.addEventListener('click',()=>{mapSel=(mapSel===k?null:k);renderMap(mk);});
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.click();}});
+  });
+  // 제목·범례
+  document.getElementById('mapTitle').textContent=growthMode?`${DATA_YEAR}년 ${mn} 지역별 전월 대비 증감률`:`${DATA_YEAR}년 ${mn} 지역별 매출 (단위: 억)`;
+  document.getElementById('recentLead').textContent=`${DATA_YEAR}년 ${mn} 기준 최신 데이터입니다. 지역을 누르면 상세 수치를 확인하실 수 있습니다.`;
+  document.getElementById('mapSub').textContent=growthMode?'색이 진할수록 변화폭이 큽니다. 그린은 상승, 퍼플은 하락입니다.':'색이 진할수록 매출이 큽니다.';
+  document.getElementById('mapLegend').innerHTML=growthMode
+    ? `<span>−${(maxAbs*100).toFixed(0)}%</span><span class="bar" style="background:linear-gradient(90deg,var(--down),var(--line) 50%,var(--up))"></span><span>+${(maxAbs*100).toFixed(0)}%</span>`
+    : `<span>낮음</span><span class="bar" style="background:linear-gradient(90deg,var(--line),var(--accent))"></span><span>높음</span>`;
+  // 순위
+  const rows=keys.filter(k=>metric(k)!=null).sort((a,b)=>metric(b)-metric(a));
+  const nmOf=k=>k==='전남광주시'?'전남·광주':k;
+  document.getElementById('mapRank').innerHTML=rows.map(k=>{
+    const m=metric(k), w=growthMode?Math.min(100,Math.abs(m)/maxAbs*100):m/maxRev*100;
+    const col=growthMode?(m>=0?'var(--up)':'var(--down)'):'var(--accent)';
+    const vcol=growthMode?`color:${m>=0?'var(--up)':'var(--down)'}`:'';
+    return `<li data-key="${k}" tabindex="0" class="${mapSel===k?'sel':''}"><span class="rn">${nmOf(k)}</span><span class="tr"><i style="width:${w.toFixed(0)}%;background:${col}"></i></span><span class="rv" style="${vcol}">${fmtV(k)}</span></li>`;
+  }).join('');
+  document.querySelectorAll('#mapRank li').forEach(li=>{
+    li.addEventListener('click',()=>{const k=li.dataset.key;mapSel=(mapSel===k?null:k);renderMap(mk);});
+    li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click();}});
+  });
+  // 상세
+  const det=document.getElementById('mapDetail');
+  if(mapSel&&V[mapSel]){
+    const v=V[mapSel], gf=v.g!=null?fmtG(v.g):null;
+    det.innerHTML=`<div class="nm">${nmOf(mapSel)} · ${DATA_YEAR}년 ${mn}</div><div class="big">${v.cur!=null?v.cur.toLocaleString()+'억':'–'}</div><div class="sub">${NO_COMPARE.has(mk)?'전월 비교 제외':`전월 ${v.prev!=null?v.prev.toLocaleString()+'억':'–'}${gf?` · <span class="${gf.cls}" style="font-weight:700">${gf.text}</span>`:''}`}</div>`;
+  } else det.innerHTML='<div class="hintx">지도의 지역을 누르면 상세 수치가 표시됩니다.</div>';
+  // 안내
+  document.getElementById('mapNote').textContent=autoRev
+    ? `${mn}은 산출 방식 고도화 이후 첫 달이라 전월 비교에서 제외되어, 매출로 표시합니다.`
+    : (have.length?(()=>{const pend=[...new Set(Object.values(KR_MAP).filter(o=>o.k&&metric(o.k)==null).map(o=>o.n==='광주'||o.n==='전남'?'전남·광주':o.n))].concat(Object.values(KR_MAP).filter(o=>!o.k).map(o=>o.n));return pend.length?`회색 지역(${[...new Set(pend)].join('·')})은 데이터 업데이트 예정입니다.`:'';})():`${mn}은 아직 데이터가 없습니다.`);
+}
+document.getElementById('mapModeGrowth').addEventListener('click',()=>{mapMode='growth';document.getElementById('mapModeGrowth').classList.add('active');document.getElementById('mapModeRev').classList.remove('active');renderMap(latestMonth);});
+document.getElementById('mapModeRev').addEventListener('click',()=>{mapMode='rev';document.getElementById('mapModeRev').classList.add('active');document.getElementById('mapModeGrowth').classList.remove('active');renderMap(latestMonth);});
+
+
 
 // ═══════════════════════════════════════════
 // COMPARE PAGE — 25년 vs 26년
 // ═══════════════════════════════════════════
+const cmpRegions = regions.filter(r=>r!=='광주(시)');   // 03 연도별 비교: 광주(시)는 전남광주시에 포함되어 제외
 const data25 = {
   서울: [1075,1041,1200,1121,1248,1186,1303,1347,1182,1188,1189,1206],
   경기: [1003,946,1076,1026,1130,1062,1152,1220,1097,1106,1075,1074],
@@ -1171,27 +1281,16 @@ const data25 = {
   대전: [99,95,106,104,109,102,108,110,98,99,95,97],
   대구: [98,88,101,96,108,99,115,115,101,105,102,104],
   전남광주시: [null,null,null,null,null,null,null,null,null,99,93,97],   // 25년은 10월부터 집계
+  울산: [null,null,null,null,null,null,null,null,null,null,null,BASE_DATA.dec25['울산']],   // 25년은 12월 값만 있음
 };
 
-const data26 = {
-  서울: [1173,1126,1224,1226,1333,1227,1345,1266,1614,1728,null,null],
-  경기: [1061,1031,1114,1108,1221,1119,1224,1168,1511,1556,null,null],
-  인천: [231,220,231,230,234,205,243,264,304,282,null,null],
-  부산: [163,154,164,164,185,168,181,171,311,316,null,null],
-  충북: [131,130,141,137,153,135,147,143,153,160,null,null],
-  경남: [138,134,142,141,138,135,150,143,233,236,null,null],
-  충남: [106,103,110,104,112,107,115,109,181,184,null,null],
-  강원: [104,101,110,109,115,107,115,110,141,null,null,null],
-  대전: [96,93,101,106,112,102,114,109,149,null,null,null],
-  대구: [107,97,105,106,123,110,118,114,197,201,null,null],
-  전남광주시: [94,95,98,98,111,168,184,162,289,325,null,null],
-};
+const data26 = {};   // 04 데이터(monthlyData)와 동일한 값을 사용
+cmpRegions.forEach(r=>{ data26[r]=MONTH_KEYS.map(k=>hasData.has(k)?(monthlyData[k]?.[r]??null):null); });
 
 const cmpMonths = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
 const cmpMonths26 = ['1월','2월','3월','4월','5월','6월','7월','8월']; // 26년 데이터 있는 월 (전년 비교 기준)
 const cmpMonthsLine = cmpMonths.slice(0,12);   // 월별 추이: 25년은 12개월, 26년은 데이터가 있는 월만(나머지 공란)
-const cmpRegions = ['서울','경기','인천','부산','충북','경남','충남','강원','대전','대구','전남광주시'];
-const cmpPalette = palette.slice(0,11);
+const cmpPalette = cmpRegions.map(r=>palette[regions.indexOf(r)]);
 
 let cmpActive = new Set(cmpRegions);
 let cmpChartLine, cmpChartGrowth, cmpChartBar, cmpChartYoy;
@@ -1222,13 +1321,13 @@ function buildCmpSummary(){
     el.innerHTML = `
       <div class="summary-card neutral">
         <div class="s-label">${yr}년 ${cmpLabel(cmpIdx())} 누적</div>
-        <div class="s-val" style="font-size:16px;">${tot.toLocaleString()}</div>
-        <div class="s-sub" style="color:var(--text-sub);">월평균 ${Math.round(tot/Math.max(1,cmpIdx().length)).toLocaleString()}</div>
+        <div class="s-val" style="font-size:16px;">${tot.toLocaleString()}억</div>
+        <div class="s-sub" style="color:var(--text-sub);">월평균 ${Math.round(tot/Math.max(1,cmpIdx().length)).toLocaleString()}억</div>
       </div>
       <div class="summary-card neutral">
         <div class="s-label">${yr}년 최고 / 최저 월</div>
         <div class="s-val" style="font-size:16px;">${cmpMonths[cmpIdx()[hi]]} / ${cmpMonths[cmpIdx()[lo]]}</div>
-        <div class="s-sub" style="color:var(--text-sub);">${monthly[hi].toLocaleString()} / ${monthly[lo].toLocaleString()}</div>
+        <div class="s-sub" style="color:var(--text-sub);">${monthly[hi].toLocaleString()}억 / ${monthly[lo].toLocaleString()}억</div>
       </div>`;
     return;
   }
@@ -1256,7 +1355,7 @@ function buildCmpSummary(){
     <div class="summary-card ${yoyPos?'up':'down'}">
       <div class="s-label">${cmpLabel(cmpIdx())} 누적 전년비</div>
       <div class="s-val" style="font-size:16px;">${yoyPos?'+':''}${yoyPct}%</div>
-      <div class="s-sub ${yoyPos?'growth-pos':'growth-neg'}">25년 ${total25.toLocaleString()} → 26년 ${total26.toLocaleString()}</div>
+      <div class="s-sub ${yoyPos?'growth-pos':'growth-neg'}">25년 ${total25.toLocaleString()}억 → 26년 ${total26.toLocaleString()}억</div>
     </div>
     <div class="summary-card ${avgYoy>=0?'up':'down'}">
       <div class="s-label">월평균 전년비</div>
@@ -1338,17 +1437,14 @@ function buildCmpLineChart(){
       interaction:{mode:'index',intersect:false},
       plugins:{
         legend:{display:false},
-        tooltip:{
-          callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y?.toLocaleString()??'-'}`},
-          titleFont:{size:11},bodyFont:{size:10},padding:8,
-        }
+        tooltip:{enabled:false,external:cmpTipHandler}
       },
       scales:{
         x:{grid:{},ticks:{font:{size:9}}},
         y:{grid:{},ticks:{font:{size:9},maxTicksLimit:5}}
       }
     },
-    plugins:[cmpPointLabelPlugin]
+    plugins:[cmpPointLabelPlugin,{id:'cmpTipReset',afterUpdate(){setCmpTipHint();}}]
   });
 
   const K26='<svg width="26" height="10" style="vertical-align:middle"><line x1="0" y1="5" x2="26" y2="5" stroke="currentColor" stroke-width="3.5"/><circle cx="13" cy="5" r="4" fill="currentColor"/></svg>';
@@ -1662,6 +1758,7 @@ document.getElementById('cmpRegionBtns').addEventListener('click', e => {
   renderComparePage();
 });
 
+renderMap(latestMonth);
 </script>
 </body>
 </html>
