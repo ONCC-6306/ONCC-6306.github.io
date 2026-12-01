@@ -2,106 +2,191 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ONCC 헤어살롱 전국 매출 데이터 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전국 미용실 매출 데이터 2026 | ONCC</title>
+<meta name="description" content="ONCC가 정리한 전국 미용실 매출 데이터입니다. 지역별·월별 매출 추이와 전월 대비 증감률, 25년과 26년 비교를 확인하실 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="ONCC">
+<meta property="og:title" content="전국 미용실 매출 데이터 2026 | ONCC">
+<meta property="og:description" content="지역별·월별 미용실 매출 추이와 전월 대비 증감률을 한눈에 확인하세요.">
+<meta name="theme-color" content="#090909">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('oncc-theme');}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html,body { overflow-x:hidden; }
-body { font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; background:#0c0f1a; color:#e2e8f0; min-height:100vh; }
-.header { padding:16px 16px 12px; background:#0c0f1a; border-bottom:1px solid #1e2330; position:sticky; top:0; z-index:200; }
-.header h1 { font-size:15px; font-weight:700; color:#f8fafc; letter-spacing:-0.3px; }
-.header p  { font-size:10px; color:#64748b; margin-top:2px; }
-.tab-bar { display:flex; background:#0c0f1a; border-bottom:2px solid #1e2330; position:sticky; top:52px; z-index:199; overflow-x:auto; scrollbar-width:none; }
-.tab-bar::-webkit-scrollbar { display:none; }
-.tab { flex-shrink:0; padding:10px 16px; font-size:12px; font-weight:600; color:#64748b; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-2px; transition:all 0.2s; white-space:nowrap; }
-.tab.active { color:#3b82f6; border-bottom-color:#3b82f6; }
-.filter-bar { padding:10px 14px 8px; background:#0c0f1a; border-bottom:1px solid #1e2330; position:sticky; top:94px; z-index:198; }
-.filter-label { font-size:9px; color:#475569; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px; }
-.btn-scroll { display:flex; gap:5px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:2px; }
-.btn-scroll::-webkit-scrollbar { display:none; }
-.btn { flex-shrink:0; padding:5px 12px; border-radius:20px; border:1px solid #2d3748; background:#1a1f2e; color:#94a3b8; font-size:11px; font-family:inherit; cursor:pointer; transition:all 0.18s; white-space:nowrap; }
-.btn.active { background:#3b82f6; border-color:#3b82f6; color:#fff; font-weight:600; }
-.btn.preset { border-style:dashed; }
-.btn.preset.active { border-style:solid; }
-.chip-sep { flex-shrink:0; width:1px; height:18px; background:#2d3748; align-self:center; margin:0 3px; }
-.page { display:none; }
-.page.active { display:block; }
-.charts-grid { display:flex; flex-direction:column; gap:14px; padding:14px; }
-.chart-card { background:#1a1f2e; border-radius:14px; padding:14px 13px 12px; border:1px solid #1e2330; }
-.chart-title   { font-size:12px; font-weight:700; color:#cbd5e1; display:block; }
-.chart-subtitle{ font-size:9px; color:#475569; margin-top:2px; display:block; line-height:1.4; }
-.chart-legend  { display:flex; flex-wrap:wrap; gap:6px 10px; margin:8px 0 10px; min-height:18px; }
-.legend-item   { display:flex; align-items:center; gap:3px; font-size:9px; color:#94a3b8; }
-canvas { width:100% !important; touch-action:pan-y; }
-#lineChart   { max-height:260px; }
-#growthChart { max-height:240px; }
-#rangeChart  { max-height:240px; }
-.entry-page { padding:14px; }
-.entry-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:8px; }
-.entry-header h2 { font-size:13px; font-weight:700; color:#cbd5e1; }
-.month-selector { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
-.month-selector::-webkit-scrollbar { display:none; }
-.month-btn { flex-shrink:0; padding:4px 10px; border-radius:12px; border:1px solid #2d3748; background:#1a1f2e; color:#64748b; font-size:10px; font-family:inherit; cursor:pointer; transition:all 0.15s; }
-.month-btn.active { background:#7c3aed; border-color:#7c3aed; color:#fff; font-weight:600; }
-.month-btn.has-data { border-color:#10b98160; color:#10b981; }
-.month-btn.active.has-data { background:#10b981; border-color:#10b981; color:#fff; }
-.save-btn { padding:8px 18px; border-radius:10px; background:#3b82f6; border:none; color:#fff; font-size:12px; font-weight:700; font-family:inherit; cursor:pointer; transition:all 0.18s; }
-.save-btn:active { background:#2563eb; transform:scale(0.97); }
-.entry-notice { background:#1e2330; border-radius:10px; padding:10px 12px; font-size:10px; color:#64748b; margin-bottom:12px; line-height:1.6; }
-.entry-notice strong { color:#94a3b8; }
-.entry-section { margin-bottom:16px; }
-.section-label { font-size:10px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; padding-left:2px; }
-.entry-table { width:100%; border-collapse:collapse; table-layout:fixed; }
-.entry-table th { font-size:9px; color:#475569; font-weight:600; padding:5px 8px; text-align:left; border-bottom:1px solid #1e2330; }
-.entry-table th.right { text-align:right; }
-.entry-table td { padding:5px 8px; border-bottom:1px solid #1e233060; font-size:11px; vertical-align:middle; text-align:right; }
-.entry-table td:first-child { text-align:left; }
-.region-name { color:#cbd5e1; font-weight:500; }
-.prev-val { color:#64748b; }
-.growth-cell { font-size:10px; font-weight:600; }
-.growth-pos { color:#ef4444; }
-.growth-neg { color:#3b82f6; }
-.growth-zero{ color:#64748b; }
-.growth-new { color:#a78bfa; font-size:9px; }
-.num-input { width:72px; padding:4px 6px; border-radius:6px; border:1px solid #2d3748; background:#0c0f1a; color:#e2e8f0; font-size:12px; font-family:inherit; text-align:right; display:block; margin-left:auto; }
-.num-input:focus { outline:none; border-color:#3b82f6; background:#111827; }
-.num-input.new-entry { border-color:#7c3aed40; }
-.summary-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
-.summary-card { background:#1a1f2e; border-radius:12px; padding:12px; border:1px solid #1e2330; }
-.summary-card .s-label { font-size:9px; color:#64748b; margin-bottom:4px; }
-.summary-card .s-val   { font-size:18px; font-weight:700; color:#f8fafc; }
-.summary-card .s-sub   { font-size:9px; margin-top:2px; }
-.summary-card.up   { border-color:#ef444440; }
-.summary-card.down { border-color:#3b82f640; }
-.summary-card.neutral { border-color:#64748b40; }
-.status-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:20px; font-size:9px; font-weight:600; }
-.badge-saved   { background:#10b98120; color:#10b981; border:1px solid #10b98150; }
-.badge-unsaved { background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b50; }
+:root{
+  color-scheme:dark;
+  --bg:#090909; --surface:rgba(255,255,255,0.04); --surface-solid:#131313;
+  --text:#F4F4F2; --text-sub:#888888; --line:rgba(255,255,255,0.08); --line-strong:rgba(255,255,255,0.3);
+  --accent:#0096FF; --accent-text:#0096FF; --accent-tint:rgba(0,150,255,0.10); --on-accent:#090909;
+  --green:#006400; --green-text:#3FB950; --up:#3FB950; --down:#9B7DEB;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#FFFFFF; --surface:#F4F4F2; --surface-solid:#F4F4F2;
+  --text:#090909; --text-sub:#5C5C5C; --line:rgba(9,9,9,0.12); --line-strong:rgba(9,9,9,0.45);
+  --accent:#0096FF; --accent-text:#0077D9; --accent-tint:rgba(0,150,255,0.10); --on-accent:#090909;
+  --green:#006400; --green-text:#006400; --up:#006400; --down:#6B3FC6;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --bg:#FFFFFF; --surface:#F4F4F2; --surface-solid:#F4F4F2;
+    --text:#090909; --text-sub:#5C5C5C; --line:rgba(9,9,9,0.12); --line-strong:rgba(9,9,9,0.45);
+    --accent-text:#0077D9; --green-text:#006400; --up:#006400; --down:#6B3FC6;
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{overflow-x:hidden;}
+body{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:400;line-height:1.5;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;}
+.en{font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+button{font-family:inherit;}
+
+/* 상단 바 · 탭 */
+.topbar{position:sticky;top:0;z-index:200;height:52px;background:var(--bg);border-bottom:1px solid var(--line);}
+.topbar .in{max-width:1120px;margin:0 auto;height:100%;padding:0 16px;display:flex;align-items:center;justify-content:space-between;}
+.label{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.28em;color:var(--text-sub);}
+.label i{display:block;width:28px;height:1px;background:var(--accent);}
+.icon-btn{width:36px;height:36px;border:1px solid var(--line-strong);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center;}
+.icon-btn:hover{border-color:var(--accent);}
+.tab-bar{position:sticky;top:52px;z-index:199;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;}
+.tab-bar::-webkit-scrollbar{display:none;}
+.tabs{display:flex;max-width:1120px;margin:0 auto;padding:0 8px;}
+.tab{flex-shrink:0;height:44px;padding:0 14px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--text-sub);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .15s,border-color .15s;}
+.tab .tn{font-size:16px;letter-spacing:.08em;}
+.tab.active{color:var(--text);border-bottom-color:var(--accent);}
+.tab.active .tn{color:var(--accent-text);}
+.in{max-width:1120px;margin:0 auto;padding:0 16px;}
+.notice{margin-top:16px;padding:12px 14px;background:var(--surface);border-left:3px solid var(--accent);border-radius:8px;font-size:12px;line-height:1.75;color:var(--text);}
+.notice .en{font-size:15px;letter-spacing:.14em;color:var(--accent-text);margin-right:4px;}
+
+/* 섹션 헤드 */
+.page{display:none;max-width:1120px;margin:0 auto;}
+.page.active{display:block;}
+.sec{position:relative;padding:34px 16px 14px;overflow:hidden;}
+.sec .bgword{position:absolute;right:-4px;top:4px;font-size:clamp(110px,30vw,280px);line-height:.85;color:var(--line);letter-spacing:.02em;pointer-events:none;user-select:none;}
+.sec h1,.sec h2{position:relative;font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:.02em;line-height:.92;text-transform:uppercase;font-size:clamp(52px,13vw,100px);margin:16px 0 14px;}
+.sec h2{font-size:clamp(44px,10vw,72px);}
+.sec h1 em,.sec h2 em{font-style:normal;color:var(--accent);}
+.lead{position:relative;font-size:13px;line-height:1.75;color:var(--text-sub);max-width:46em;}
+
+/* 필터 · 칩 */
+.filter-bar{position:sticky;top:97px;z-index:198;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 8px;}
+.filter-bar .in{padding:0 14px;}
+.filter-label{font-size:10.5px;color:var(--text-sub);margin-bottom:6px;letter-spacing:.04em;}
+.hint{text-transform:none;letter-spacing:0;color:var(--accent-text);margin-left:6px;}
+.btn-scroll{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;}
+.btn-scroll::-webkit-scrollbar{display:none;}
+.btn{flex-shrink:0;min-height:32px;padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--text-sub);font-size:12px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.btn:hover{color:var(--text);}
+.btn.active{border-color:var(--accent);background:var(--accent-tint);color:var(--text);font-weight:700;}
+.btn.preset{border-style:dashed;}
+.btn.preset.active{border-style:solid;}
+.chip-sep{flex-shrink:0;width:1px;height:18px;background:var(--line-strong);align-self:center;margin:0 3px;}
+
+/* 카드 · 차트 */
+.charts-grid{display:flex;flex-direction:column;gap:14px;padding:16px 14px;}
+.chart-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 14px 14px;}
+.kw{display:flex;align-items:baseline;gap:8px;font-size:13px;letter-spacing:.22em;color:var(--text-sub);margin-bottom:4px;}
+.kw b{font-weight:400;font-size:17px;letter-spacing:.06em;color:var(--accent-text);}
+.chart-title{font-size:14px;font-weight:700;color:var(--text);display:block;}
+.chart-subtitle{font-size:10.5px;color:var(--text-sub);margin-top:2px;display:block;line-height:1.5;}
+.chart-legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0 10px;min-height:18px;}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--text-sub);}
+.note{font-size:10.5px;color:var(--text-sub);margin:2px 0 6px;line-height:1.5;}
+.note-box{font-size:11px;color:var(--text-sub);background:var(--surface);border-radius:10px;padding:10px 12px;margin-bottom:14px;line-height:1.7;}
+canvas{width:100% !important;touch-action:pan-y;}
+#lineChart{max-height:260px;}
+#growthChart{max-height:240px;}
+#rangeChart{max-height:240px;}
+
+/* 입력 · 표 */
+.entry-page{padding:14px;}
+.entry-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+.month-selector{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+.month-selector::-webkit-scrollbar{display:none;}
+.month-btn{flex-shrink:0;min-height:30px;padding:4px 11px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--text-sub);font-size:11px;cursor:pointer;transition:all .15s;}
+.month-btn.active{background:var(--accent-tint);border-color:var(--accent);color:var(--text);font-weight:700;}
+.month-btn.has-data{border-color:var(--green-text);color:var(--green-text);}
+.month-btn.active.has-data{background:var(--green);border-color:var(--green);color:#fff;}
+.save-btn{padding:10px 20px;border-radius:999px;background:var(--accent);border:none;color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer;transition:transform .15s;}
+.save-btn:active{transform:scale(.97);}
+.entry-notice{background:var(--surface);border-radius:10px;padding:10px 12px;font-size:11px;color:var(--text-sub);margin-bottom:12px;line-height:1.7;}
+.entry-notice strong{color:var(--text);}
+.entry-section{margin-bottom:16px;}
+.section-label{font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px;padding-left:2px;}
+.entry-table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;}
+.entry-table th{font-size:10.5px;color:var(--text-sub);font-weight:500;padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);}
+.entry-table th.right{text-align:right;}
+.entry-table td{padding:6px 8px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle;text-align:right;}
+.entry-table td:first-child{text-align:left;}
+.region-name{color:var(--text);font-weight:500;}
+.prev-val{color:var(--text-sub);}
+.growth-cell{font-size:11px;font-weight:700;}
+.growth-pos{color:var(--up);}
+.growth-neg{color:var(--down);}
+.growth-zero{color:var(--text-sub);}
+.growth-new{color:var(--text-sub);font-size:10px;}
+.new-tag{color:var(--accent-text);font-size:9px;font-weight:700;letter-spacing:.06em;}
+.num-input{width:72px;padding:5px 7px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text);font-size:12px;font-family:inherit;text-align:right;display:block;margin-left:auto;}
+.num-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-tint);}
+.num-input.new-entry{border-color:var(--accent);}
+.summary-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.summary-card{background:var(--surface);border-radius:12px;padding:12px;border:1px solid var(--line);}
+.summary-card .s-label{font-size:10.5px;color:var(--text-sub);margin-bottom:4px;}
+.summary-card .s-val{font-size:20px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;}
+.summary-card .s-sub{font-size:10.5px;margin-top:2px;}
+.summary-card.up{border-color:var(--up);}
+.summary-card.down{border-color:var(--down);}
+.summary-card.neutral{border-color:var(--line);}
+.status-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:700;}
+.badge-saved{color:var(--green-text);border:1px solid var(--green-text);}
+.badge-unsaved{color:var(--text-sub);border:1px solid var(--line-strong);}
+
+/* CTA · 푸터 */
+.cta{max-width:1120px;margin:40px auto 0;padding:36px 16px 40px;border-top:1px solid var(--line);}
+.cta-title{font-size:clamp(22px,5vw,32px);font-weight:700;line-height:1.35;margin:14px 0 8px;}
+.cta-btn{display:inline-flex;align-items:center;margin-top:18px;padding:13px 26px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700;text-decoration:none;}
+.cta-btn:hover{opacity:.9;}
+.foot{border-top:1px solid var(--line);padding:16px 0 28px;font-size:11px;color:var(--text-sub);}
 </style>
 </head>
 <body>
 
-<div class="header">
-  <h1>📊 ONCC 헤어살롱 전국 매출 데이터 2026</h1>
-  <p>2026년 월별 누적 트래킹 | 지역별 매출 및 증감률</p>
-</div>
+<header class="topbar"><div class="in">
+  <span class="label en"><i></i>ONCC REVENUE DATA</span>
+  <button class="icon-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="화면 모드 전환"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div></header>
 
-<div class="tab-bar" id="tabBar">
-  <div class="tab active" data-tab="dashboard">📈 대시보드</div>
-  <div class="tab" data-tab="compare">📊 전년 비교</div>
-  <div class="tab" data-tab="entry">✏️ 매출 입력</div>
-  <div class="tab" data-tab="national">🗺️ 전국 현황</div>
-</div>
+<nav class="tab-bar" id="tabBar" role="tablist" aria-label="대시보드 메뉴"><div class="tabs">
+  <div class="tab active" data-tab="dashboard" role="tab" tabindex="0" aria-selected="true"><span class="tn en">01</span>대시보드</div>
+  <div class="tab" data-tab="compare" role="tab" tabindex="0" aria-selected="false"><span class="tn en">02</span>전년 비교</div>
+  <div class="tab" data-tab="entry" role="tab" tabindex="0" aria-selected="false"><span class="tn en">03</span>매출 입력</div>
+  <div class="tab" data-tab="national" role="tab" tabindex="0" aria-selected="false"><span class="tn en">04</span>전국 현황</div>
+</div></nav>
 
-<div id="basisNotice" style="margin:12px 16px 0;padding:10px 14px;background:#1e2330;border-left:3px solid #f59e0b;border-radius:8px;font-size:11px;line-height:1.7;color:#cbd5e1;">
-  <b style="color:#fbbf24;">📢 데이터 안내</b><br>
-  2026년 9월부터 오픈업 데이터의 집계 방식이 변경되어, 8월까지의 매출과 9월 이후 매출 사이에 차이가 발생했습니다.
-  9월 이후 값은 8월 이하 값과 직접 비교하거나 증감률을 해석할 때 유의해 주시기 바랍니다.
-</div>
+<div class="in"><aside class="notice" id="basisNotice" role="note">
+  <b class="en">DATA NOTICE</b> <b>데이터 안내</b><br>
+  2026년 9월부터 오픈업 데이터의 집계 방식이 변경되어, 8월까지의 매출과 9월 이후 매출 사이에 차이가 발생했습니다. 9월 이후 값은 8월 이하 값과 직접 비교하거나 증감률을 해석할 때 유의해 주시기 바랍니다.
+</aside></div>
 
-<div class="filter-bar" id="filterBar">
-  <div class="filter-label">지역 필터 <span style="text-transform:none;letter-spacing:0;color:#3b82f6;margin-left:6px;">여러 지역을 눌러 비교</span></div>
+<!-- ═══ DASHBOARD ═══ -->
+<div class="page active" id="page-dashboard">
+  <section class="sec"><div class="bgword en" aria-hidden="true">REVENUE</div>
+    <div class="label en"><i></i>ONCC MONTHLY TREND</div>
+    <h1>NATIONAL SALON<br><em>SALES 2026</em><span class="sr-only"> 전국 미용실 매출 데이터 2026</span></h1>
+    <p class="lead">전국 미용실 매출을 지역별·월별로 정리했습니다.<br>월별 추이와 전월 대비 증감률을 확인하실 수 있습니다.</p></section>
+  <div class="filter-bar" id="filterBar"><div class="in">
+  <div class="filter-label">지역 필터 <span class="hint">여러 지역을 눌러 비교</span></div>
   <div class="btn-scroll" id="regionBtns">
     <button class="btn active" data-region="all">전체</button>
     <button class="btn" data-region="서울">서울</button>
@@ -117,38 +202,41 @@ canvas { width:100% !important; touch-action:pan-y; }
     <button class="btn" data-region="광주(시)">광주(시)</button>
     <button class="btn" data-region="전남광주시">전남광주시</button>
   </div>
-  <div class="filter-label" style="margin-top:8px;">월 선택 <span style="text-transform:none;letter-spacing:0;color:#3b82f6;margin-left:6px;">여러 월을 눌러 비교</span></div>
+  <div class="filter-label" style="margin-top:10px;">월 선택 <span class="hint">여러 월을 눌러 비교</span></div>
   <div class="btn-scroll" id="monthBtns"></div>
-</div>
-
-<!-- ═══ DASHBOARD ═══ -->
-<div class="page active" id="page-dashboard">
+</div></div>
   <div class="charts-grid">
     <div class="chart-card">
+      <span class="kw en"><b>01</b>TREND</span>
       <span class="chart-title">월별 매출 추적</span>
       <span class="chart-subtitle" id="lineSubtitle">실선: 월별 매출</span>
-      <div style="font-size:9px;color:#64748b;margin:2px 0 6px;">※ 9~10월은 집계 방식 변경 후 데이터로, 8월 이하와 전월 비교에서 제외했습니다</div>
+      <div class="note">※ 9~10월은 집계 방식 변경 후 데이터로, 8월 이하와 전월 비교에서 제외했습니다</div>
       <div class="chart-legend" id="lineLegend"></div>
-      <canvas id="lineChart"></canvas>
+      <canvas id="lineChart" role="img" aria-label="월별 매출 추적 선 그래프"></canvas>
     </div>
     <div class="chart-card">
+      <span class="kw en"><b>02</b>GROWTH</span>
       <span class="chart-title">전월대비 매출 증감률</span>
       <span class="chart-subtitle" id="growthSubtitle">막대: 월별 평균 증감률 | 점선: 전체 평균 | 9월 제외</span>
-      <canvas id="growthChart"></canvas>
+      <canvas id="growthChart" role="img" aria-label="전월 대비 매출 증감률 막대 그래프"></canvas>
     </div>
     <div class="chart-card">
+      <span class="kw en"><b>03</b>RANGE</span>
       <span class="chart-title">월별 최고&amp;최저 매출</span>
       <span class="chart-subtitle" id="rangeSubtitle">지역별 변동폭 — 월 · 수치 표시 (1~8월)</span>
-      <canvas id="rangeChart"></canvas>
+      <canvas id="rangeChart" role="img" aria-label="지역별 최고·최저 매출 막대 그래프"></canvas>
     </div>
   </div>
 </div>
 
 <!-- ═══ ENTRY ═══ -->
 <div class="page" id="page-entry">
+  <section class="sec"><div class="bgword en" aria-hidden="true">ENTRY</div>
+    <div class="label en"><i></i>ONCC DATA ENTRY</div>
+    <h2>DATA <em>ENTRY</em></h2>
+    <p class="lead">월별 매출을 입력하면 대시보드에 즉시 반영됩니다.</p></section>
   <div class="entry-page">
     <div class="entry-header">
-      <h2>✏️ 월별 매출 입력</h2>
       <span class="status-badge badge-saved" id="saveBadge">✓ 저장됨</span>
     </div>
     <div class="month-selector" id="monthSelector" style="margin-bottom:12px;"></div>
@@ -156,10 +244,10 @@ canvas { width:100% !important; touch-action:pan-y; }
     <div class="entry-notice">
       <strong>입력 방법</strong><br>
       각 지역의 해당 월 매출을 입력하세요. 저장 버튼을 누르면 대시보드에 즉시 반영됩니다.<br>
-      <strong>신규 지역</strong>은 보라색으로 표시됩니다 (전월 데이터 없음).
+      <strong>신규 지역</strong>은 NEW로 표시됩니다 (전월 데이터 없음).
     </div>
     <div style="text-align:right; margin-bottom:12px;">
-      <button class="save-btn" onclick="saveEntryData()">💾 저장 &amp; 반영</button>
+      <button class="save-btn" onclick="saveEntryData()">저장 &amp; 반영</button>
     </div>
     <div id="entryTables"></div>
   </div>
@@ -168,27 +256,28 @@ canvas { width:100% !important; touch-action:pan-y; }
 
 <!-- ═══ COMPARE ═══ -->
 <div class="page" id="page-compare">
+  <section class="sec"><div class="bgword en" aria-hidden="true">COMPARE</div>
+    <div class="label en"><i></i>ONCC YEAR OVER YEAR</div>
+    <h2>YEAR OVER <em>YEAR</em></h2>
+    <p class="lead">25년과 26년의 지역별 매출을 동월·누적 기준으로 비교합니다.</p></section>
   <div style="padding:14px;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
-      <h2 style="font-size:13px;font-weight:700;color:#cbd5e1;">📊 25년 vs 26년 전년 비교</h2>
-      <div style="font-size:10px;color:#64748b;">1~8월 누적 | 전남광주시는 6월부터 순천·여수·목포·광양·나주 포함</div>
-    </div>
+    <div class="note" style="margin:0 0 12px;">1~8월 누적 | 전남광주시는 6월부터 순천·여수·목포·광양·나주 포함</div>
 
     <!-- 연도 선택 -->
     <div style="margin-bottom:10px;">
-      <div style="font-size:9px;color:#475569;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;">연도 선택 <span style="text-transform:none;letter-spacing:0;color:#3b82f6;margin-left:6px;">25년·26년 선택/해제</span></div>
+      <div class="filter-label">연도 선택 <span class="hint">25년·26년 선택/해제</span></div>
       <div class="btn-scroll" id="cmpYearBtns"></div>
     </div>
 
     <!-- 월 선택 -->
     <div style="margin-bottom:10px;">
-      <div style="font-size:9px;color:#475569;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;">월 선택 <span style="text-transform:none;letter-spacing:0;color:#3b82f6;margin-left:6px;">여러 월을 눌러 비교</span></div>
+      <div class="filter-label">월 선택 <span class="hint">여러 월을 눌러 비교</span></div>
       <div class="btn-scroll" id="cmpMonthBtns"></div>
     </div>
 
     <!-- 지역 필터 -->
     <div style="margin-bottom:12px;">
-      <div style="font-size:9px;color:#475569;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;">지역 필터 <span style="text-transform:none;letter-spacing:0;color:#3b82f6;margin-left:6px;">여러 지역을 눌러 비교</span></div>
+      <div class="filter-label">지역 필터 <span class="hint">여러 지역을 눌러 비교</span></div>
       <div class="btn-scroll" id="cmpRegionBtns">
         </div>
     </div>
@@ -198,39 +287,44 @@ canvas { width:100% !important; touch-action:pan-y; }
 
     <!-- 차트 1: 월별 추이 비교 -->
     <div class="chart-card" style="margin-bottom:14px;">
+      <span class="kw en"><b>01</b>COMPARE</span>
       <span class="chart-title">월별 매출 추이 비교</span>
       <span class="chart-subtitle" id="cmpLineSubtitle">실선: 26년 | 점선: 25년 동월</span>
       <div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 6px;" id="cmpLineLegend"></div>
-      <div id="cmpBasisNote" style="font-size:9px;color:#64748b;margin-bottom:8px;">※ 26년 9~10월은 집계 방식 변경 후 데이터로, 25년 동월 비교·증감률·누적에서는 제외했습니다</div>
-      <canvas id="cmpLineChart" style="max-height:260px;width:100%!important;touch-action:pan-y;"></canvas>
+      <div id="cmpBasisNote" class="note" style="margin-bottom:8px;">※ 26년 9~10월은 집계 방식 변경 후 데이터로, 25년 동월 비교·증감률·누적에서는 제외했습니다</div>
+      <canvas id="cmpLineChart" role="img" aria-label="25년과 26년 월별 매출 비교 선 그래프" style="max-height:260px;width:100%!important;touch-action:pan-y;"></canvas>
     </div>
 
-    <div id="cmpMonthNote" style="display:none;font-size:10px;color:#64748b;background:#1e2330;border-radius:10px;padding:10px 12px;margin-bottom:14px;line-height:1.6;">선택한 월·지역은 25년과 26년이 겹치는 데이터가 없어 전년 비교 값을 공란으로 둡니다. 각 연도 값은 위 추이 그래프에서 확인할 수 있습니다.</div>
-    <div id="cmpYearNote" style="display:none;font-size:10px;color:#64748b;background:#1e2330;border-radius:10px;padding:10px 12px;margin-bottom:14px;line-height:1.6;">전년 대비 증감률 차트는 25년과 26년을 모두 선택하면 표시됩니다.</div>
+    <div id="cmpMonthNote" class="note-box" style="display:none;">선택한 월·지역은 25년과 26년이 겹치는 데이터가 없어 전년 비교 값을 공란으로 둡니다. 각 연도 값은 위 추이 그래프에서 확인할 수 있습니다.</div>
+    <div id="cmpYearNote" class="note-box" style="display:none;">전년 대비 증감률 차트는 25년과 26년을 모두 선택하면 표시됩니다.</div>
 
     <!-- 차트 2: 전년 대비 증감률 -->
     <div class="chart-card" id="cmpGrowthCard" style="margin-bottom:14px;">
+      <span class="kw en"><b>02</b>YOY MONTHLY</span>
       <span class="chart-title">전년 동월 대비 증감률</span>
       <span class="chart-subtitle">26년 vs 25년 동월 비교 (%)</span>
-      <canvas id="cmpGrowthChart" style="max-height:220px;width:100%!important;touch-action:pan-y;"></canvas>
+      <canvas id="cmpGrowthChart" role="img" aria-label="전년 동월 대비 증감률 그래프" style="max-height:220px;width:100%!important;touch-action:pan-y;"></canvas>
     </div>
 
     <!-- 차트 2-2: 지역별 누적 전년비 -->
     <div class="chart-card" id="cmpYoyCard" style="margin-bottom:14px;">
+      <span class="kw en"><b>03</b>YOY TOTAL</span>
       <span class="chart-title">지역별 누적 전년비 비교</span>
       <span class="chart-subtitle" id="cmpYoySub">1~8월 누적, 26년 vs 25년 동기 (%) · 높은 순</span>
-      <canvas id="cmpYoyChart" style="max-height:240px;width:100%!important;touch-action:pan-y;"></canvas>
+      <canvas id="cmpYoyChart" role="img" aria-label="지역별 누적 전년비 막대 그래프" style="max-height:240px;width:100%!important;touch-action:pan-y;"></canvas>
     </div>
 
     <!-- 차트 3: 지역별 누적 비교 -->
     <div class="chart-card" id="cmpBarCard" style="margin-bottom:14px;">
+      <span class="kw en"><b>04</b>CUMULATIVE</span>
       <span class="chart-title" id="cmpBarTitle">지역별 1~8월 누적 비교</span>
       <span class="chart-subtitle" id="cmpBarSub">26년 1~8월 누적 vs 25년 동기 누적</span>
-      <canvas id="cmpBarChart" style="max-height:240px;width:100%!important;touch-action:pan-y;"></canvas>
+      <canvas id="cmpBarChart" role="img" aria-label="지역별 누적 매출 비교 막대 그래프" style="max-height:240px;width:100%!important;touch-action:pan-y;"></canvas>
     </div>
 
     <!-- 상세 테이블 -->
     <div class="chart-card" id="cmpTableCard">
+      <span class="kw en"><b>05</b>TABLE</span>
       <span class="chart-title" style="margin-bottom:10px;display:block;">지역별 전년 대비 상세</span>
       <div style="overflow-x:auto;">
         <table id="cmpTable" style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;"></table>
@@ -242,14 +336,25 @@ canvas { width:100% !important; touch-action:pan-y; }
 
 <!-- ═══ NATIONAL ═══ -->
 <div class="page" id="page-national">
+  <section class="sec"><div class="bgword en" aria-hidden="true">STATUS</div>
+    <div class="label en"><i></i>ONCC NATIONAL STATUS</div>
+    <h2>NATIONAL <em>STATUS</em></h2>
+    <p class="lead">월을 선택해 광역·시군구별 매출과 증감률을 확인하실 수 있습니다.</p></section>
   <div class="entry-page">
     <div class="entry-header" style="margin-bottom:10px;">
-      <h2>🗺️ 전국 현황</h2>
       <div class="month-selector" id="nationalMonthSel" style="margin-bottom:0;"></div>
     </div>
     <div id="nationalTables"></div>
   </div>
 </div>
+
+<section class="cta" aria-labelledby="ctaTitle">
+  <div class="label en"><i></i>ONCC CONTACT</div>
+  <h2 id="ctaTitle" class="cta-title">우리 살롱의 매출 구조가 궁금하시다면</h2>
+  <p class="lead">전국 데이터와 비교한 살롱 진단부터 운영 전략까지, 편하게 문의해 주세요.</p>
+  <a class="cta-btn" href="https://oncc.kr/contact" target="_blank" rel="noopener">상담 문의</a>
+</section>
+<footer class="foot"><div class="in">© 2026 ONCC. 오픈업 추정 카드매출(헤어/이발/미용 업종) 기반 집계</div></footer>
 
 <script>
 // ═══════════════════════════════════════════
@@ -459,9 +564,18 @@ function prevVal(mk,r){
 // ═══════════════════════════════════════════
 // CHART SETUP
 // ═══════════════════════════════════════════
-const palette=['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#84cc16','#f97316','#a78bfa','#14b8a6','#f43f5e'];
-Chart.defaults.color='#64748b';
-Chart.defaults.borderColor='#1e2330';
+// 차트 계열 색: 다크(#090909)·라이트(#FFFFFF) 양쪽에서 3:1 이상 대비
+const palette=['#0096FF','#2FA84F','#E0712A','#8A63E0','#00A3B4','#D4577F','#C08400','#6C7AE0','#13A38F','#C0504A','#B26BD0','#7C9A00'];
+// 색 토큰(CSS 변수)을 런타임에 읽어 캔버스에 적용
+const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const TC={ get text(){return cv('--text');}, get sub(){return cv('--text-sub');}, get line(){return cv('--line');},
+           get surf(){return cv('--surface-solid');}, get up(){return cv('--up');}, get down(){return cv('--down');} };
+function applyChartDefaults(){
+  Chart.defaults.color=TC.sub;
+  Chart.defaults.borderColor=TC.line;
+  Chart.defaults.font.family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+}
+applyChartDefaults();
 
 // Point value plugin (single region)
 const pointValuePlugin={
@@ -477,7 +591,7 @@ const pointValuePlugin={
       meta.data.forEach((pt,i)=>{
         const val=ds.data[i]; if(val==null) return;
         ctx.save(); ctx.fillStyle=ds.borderColor;
-        ctx.font='bold 9px -apple-system,sans-serif';
+        ctx.font='bold 9px "Noto Sans KR",sans-serif';
         ctx.textAlign='center'; ctx.textBaseline=below?'top':'bottom';
         ctx.fillText(val.toLocaleString(),pt.x,below?pt.y+7:pt.y-6); ctx.restore();
       });
@@ -496,8 +610,8 @@ const valueLabelPlugin={
       meta.data.forEach((bar,i)=>{
         const val=ds.data[i]; if(val==null) return;
         const isPos=val>=0;
-        ctx.save(); ctx.fillStyle=isPos?'#ef4444':'#3b82f6';
-        ctx.font='bold 8.5px -apple-system,sans-serif';
+        ctx.save(); ctx.fillStyle=isPos?TC.up:TC.down;
+        ctx.font='bold 8.5px "Noto Sans KR",sans-serif';
         ctx.textAlign='center'; ctx.textBaseline=isPos?'bottom':'top';
         ctx.fillText(val.toFixed(1)+'%',bar.x,isPos?bar.y-2:bar.y+2); ctx.restore();
       });
@@ -519,8 +633,8 @@ const rangeValuePlugin={
       meta.data.forEach((bar,i)=>{
         const val=di===0?d0[i]:d1[i],ml=di===0?ml0[i]:ml1[i];
         if(val==null||!ml) return;
-        ctx.save(); ctx.fillStyle=di===0?'#f87171':'#60a5fa';
-        ctx.font='bold 10px -apple-system,sans-serif';
+        ctx.save(); ctx.fillStyle=di===0?TC.up:TC.down;
+        ctx.font='bold 10px "Noto Sans KR",sans-serif';
         ctx.textAlign='center'; ctx.textBaseline=di===0?'bottom':'top';
         ctx.fillText(ml+' · '+val.toLocaleString(),bar.x,di===0?bar.y-4:bar.y+4); ctx.restore();
       });
@@ -539,8 +653,8 @@ const monthOnlyPlugin={
       meta.data.forEach((bar,i)=>{
         const label=di===0?ml0[i]:ml1[i],val=di===0?d0[i]:d1[i];
         if(!label||val==null) return;
-        ctx.save(); ctx.fillStyle=di===0?'#f87171':'#60a5fa';
-        ctx.font='bold 8.5px -apple-system,sans-serif';
+        ctx.save(); ctx.fillStyle=di===0?TC.up:TC.down;
+        ctx.font='bold 8.5px "Noto Sans KR",sans-serif';
         ctx.textAlign='center'; ctx.textBaseline=di===0?'bottom':'top';
         ctx.fillText(label+' · '+val.toLocaleString(),bar.x,di===0?bar.y-4:bar.y+4); ctx.restore();
       });
@@ -582,8 +696,8 @@ const lineChart=new Chart(lineCtx,{
         titleFont:{size:11},bodyFont:{size:10},padding:8}
     },
     scales:{
-      x:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxRotation:0}},
-      y:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxTicksLimit:5}}
+      x:{grid:{},ticks:{font:{size:9},maxRotation:0}},
+      y:{grid:{},ticks:{font:{size:9},maxTicksLimit:5}}
     }
   },
   plugins:[pointValuePlugin]
@@ -641,11 +755,11 @@ function computeGrowth(){
 
 function buildGrowthDatasets(){
   const {monthlyAvg,overallAvg}=computeGrowth();
-  const refColor=overallAvg>=0?'#ef4444':'#3b82f6';
+  const refColor=overallAvg>=0?TC.up:TC.down;
   return [
     { label:'월별 평균 증감률', data:monthlyAvg,
-      backgroundColor:monthlyAvg.map(v=>v==null?'#64748b40':v>=0?'#ef444488':'#3b82f688'),
-      borderColor:monthlyAvg.map(v=>v==null?'#64748b':v>=0?'#ef4444':'#3b82f6'),
+      backgroundColor:monthlyAvg.map(v=>v==null?TC.sub+'40':v>=0?TC.up+'88':TC.down+'88'),
+      borderColor:monthlyAvg.map(v=>v==null?TC.sub:v>=0?TC.up:TC.down),
       borderWidth:1, borderRadius:3, type:'bar', _role:'bar' },
     { label:`전체 평균 ${overallAvg.toFixed(2)}%`, data:Array(monthlyAvg.length).fill(overallAvg),
       type:'line', borderColor:refColor, backgroundColor:'transparent',
@@ -663,19 +777,19 @@ const growthChart=new Chart(growthCtx,{
     responsive:true,maintainAspectRatio:true,
     layout:{padding:{top:20}},
     plugins:{
-      legend:{display:true,labels:{color:'#94a3b8',font:{size:10},boxWidth:24,padding:8,
+      legend:{display:true,labels:{font:{size:10},boxWidth:24,padding:8,
         filter:item=>growthMulti||item.datasetIndex===1,
         generateLabels:chart=>{
-          if(growthMulti) return chart.data.datasets.map((d,i)=>({text:d.label,fillStyle:d.backgroundColor,strokeStyle:d.borderColor,lineWidth:1,hidden:!chart.isDatasetVisible(i),datasetIndex:i,fontColor:'#94a3b8'}));
+          if(growthMulti) return chart.data.datasets.map((d,i)=>({text:d.label,fillStyle:d.backgroundColor,strokeStyle:d.borderColor,lineWidth:1,hidden:!chart.isDatasetVisible(i),datasetIndex:i,fontColor:TC.sub}));
           const ds=chart.data.datasets[1]; if(!ds) return [];
-          const rc=ds._refColor||'#f59e0b';
+          const rc=ds._refColor||TC.sub;
           return [{text:ds.label,strokeStyle:rc,fillStyle:'transparent',lineWidth:2,lineDash:[6,4],datasetIndex:1,fontColor:rc}];
         }}},
       tooltip:{filter:item=>item.dataset._role==='bar'||item.dataset._role==='barR',callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y!=null?(c.parsed.y>=0?'+':'')+c.parsed.y.toFixed(1)+'%':'-'}`},titleFont:{size:11},bodyFont:{size:10},padding:8}
     },
     scales:{
-      x:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxRotation:0}},
-      y:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxTicksLimit:5,callback:v=>(Number.isInteger(v)?v.toFixed(0):v.toFixed(1))+'%'}}
+      x:{grid:{},ticks:{font:{size:9},maxRotation:0}},
+      y:{grid:{},ticks:{font:{size:9},maxTicksLimit:5,callback:v=>(Number.isInteger(v)?v.toFixed(0):v.toFixed(1))+'%'}}
     }
   },
   plugins:[valueLabelPlugin]
@@ -709,23 +823,23 @@ const rangeChart=new Chart(rangeCtx,{
   data:{
     labels:regions,
     datasets:[
-      {label:'최고',data:regions.map(r=>monthlyData.aug[r]||monthlyData.jul[r]||monthlyData.jun[r]||monthlyData.may[r]),backgroundColor:'#ef444430',borderColor:'#ef4444',borderWidth:2,borderRadius:3},
-      {label:'최저',data:regions.map(r=>monthlyData.jan[r]),backgroundColor:'#3b82f630',borderColor:'#3b82f6',borderWidth:2,borderRadius:3}
+      {label:'최고',data:regions.map(r=>monthlyData.aug[r]||monthlyData.jul[r]||monthlyData.jun[r]||monthlyData.may[r]),backgroundColor:TC.up+'30',borderColor:TC.up,borderWidth:2,borderRadius:3},
+      {label:'최저',data:regions.map(r=>monthlyData.jan[r]),backgroundColor:TC.down+'30',borderColor:TC.down,borderWidth:2,borderRadius:3}
     ]
   },
   options:{
     responsive:true,maintainAspectRatio:true,
     layout:{padding:{top:26}},
     plugins:{
-      legend:{labels:{color:'#94a3b8',font:{size:10},padding:10}},
+      legend:{labels:{font:{size:10},padding:10}},
       tooltip:{callbacks:{afterLabel:ctx=>{
         const lbls=ctx.datasetIndex===0?rangeChart._maxML:rangeChart._minML;
         return lbls?'📅 '+lbls[ctx.dataIndex]:'';
       }},titleFont:{size:11},bodyFont:{size:10},padding:8}
     },
     scales:{
-      x:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxRotation:0}},
-      y:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxTicksLimit:5}}
+      x:{grid:{},ticks:{font:{size:9},maxRotation:0}},
+      y:{grid:{},ticks:{font:{size:9},maxTicksLimit:5}}
     }
   },
   plugins:[rangeValuePlugin,monthOnlyPlugin]
@@ -803,13 +917,46 @@ mountMonthChips(document.getElementById('monthBtns'),
   ()=>MONTH_KEYS.map((k,i)=>hasData.has(k)?i:-1).filter(i=>i>=0),
   ()=>selMonthIdx, v=>{selMonthIdx=v;}, ()=>applyRegionSelection());
 
+// ── THEME (다크/라이트) ──
+function applyChartTheme(){
+  applyChartDefaults();
+  rangeChart.data.datasets[0].backgroundColor=TC.up+'30'; rangeChart.data.datasets[0].borderColor=TC.up;
+  rangeChart.data.datasets[1].backgroundColor=TC.down+'30'; rangeChart.data.datasets[1].borderColor=TC.down;
+  applyRegionSelection();
+  if(document.getElementById('page-compare').classList.contains('active')) renderComparePage();
+}
+const themeBtn=document.getElementById('themeToggle');
+function curTheme(){ return document.documentElement.getAttribute('data-theme')==='light'?'light':'dark'; }
+function syncThemeBtn(){ const t=curTheme(); themeBtn.setAttribute('aria-pressed',String(t==='light')); themeBtn.setAttribute('aria-label',t==='dark'?'라이트 모드로 전환':'다크 모드로 전환'); }
+themeBtn.addEventListener('click',()=>{
+  const t=curTheme()==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',t);
+  try{ localStorage.setItem('oncc-theme',t); }catch(e){}
+  syncThemeBtn(); applyChartTheme();
+});
+try{
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change',ev=>{
+    let saved=null; try{ saved=localStorage.getItem('oncc-theme'); }catch(e){}
+    if(saved) return;
+    document.documentElement.setAttribute('data-theme',ev.matches?'light':'dark'); syncThemeBtn(); applyChartTheme();
+  });
+}catch(e){}
+syncThemeBtn();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>applyChartTheme());
+
 // ── TABS ──
+document.getElementById('tabBar').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ') return;
+  const tab=e.target.closest('.tab'); if(!tab) return;
+  e.preventDefault(); tab.click();
+});
 document.getElementById('tabBar').addEventListener('click',e=>{
   const tab=e.target.closest('.tab'); if(!tab) return;
   const id=tab.dataset.tab;
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   tab.classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t===tab)));
   document.getElementById('page-'+id).classList.add('active');
   document.getElementById('filterBar').style.display=id==='dashboard'?'block':'none';
   if(id==='entry') renderEntryPage();
@@ -852,8 +999,8 @@ function renderSummary(mk){
     </div>
     <div class="summary-card neutral">
       <div class="s-label">지역별 동향</div>
-      <div class="s-val" style="font-size:14px;">${NO_COMPARE.has(mk)?'<span style="color:#64748b">–</span>':`<span style="color:#ef4444">▲${ups}</span><span style="color:#64748b;font-size:12px;margin:0 4px">/</span><span style="color:#3b82f6">▼${downs}</span>`}</div>
-      <div class="s-sub" style="color:#64748b">상승 / 하락 지역</div>
+      <div class="s-val" style="font-size:14px;">${NO_COMPARE.has(mk)?'<span style="color:var(--text-sub)">–</span>':`<span style="color:var(--up)">▲${ups}</span><span style="color:var(--text-sub);font-size:12px;margin:0 4px">/</span><span style="color:var(--down)">▼${downs}</span>`}</div>
+      <div class="s-sub" style="color:var(--text-sub)">상승 / 하락 지역</div>
     </div>`;
 }
 
@@ -891,7 +1038,7 @@ function renderEntryTables(mk){
       const gFmt=NO_COMPARE.has(mk)?{text:'비교 제외',cls:'growth-zero'}:(curr==null?{text:'–',cls:'growth-zero'}:fmtG(g));
       const inputId=`inp-${group.key}-${r}-${mk}`;
       rows+=`<tr>
-        <td class="region-name">${r}${isNew?' <span style="color:#a78bfa;font-size:8px">NEW</span>':''}</td>
+        <td class="region-name">${r}${isNew?' <span class="new-tag">NEW</span>':''}</td>
         <td class="prev-val">${prev!=null?prev.toLocaleString():'-'}</td>
         <td><input type="number" id="${inputId}" class="num-input${isNew?' new-entry':''}" value="${curr!=null?curr:''}" placeholder="-" oninput="markUnsaved()"></td>
         <td class="growth-cell ${gFmt.cls}" id="g-${group.key}-${r}-${mk}">${gFmt.text}</td>
@@ -957,7 +1104,7 @@ function refreshCharts(){
   lineChart.data.datasets=buildLineDatasets();
   lineChart.update(); renderLineLegend();
   const {monthlyAvg,overallAvg,labels}=computeGrowth();
-  const refColor=overallAvg>=0?'#ef4444':'#3b82f6';
+  const refColor=overallAvg>=0?TC.up:TC.down;
   growthChart.data.labels=labels;
   growthChart.data.datasets=buildGrowthDatasets();
   growthChart.update();
@@ -993,7 +1140,7 @@ function renderNationalTables(mk){
       rows+=`<tr>
         <td class="region-name">${r}</td>
         <td class="prev-val">${prev!=null?prev.toLocaleString():'-'}</td>
-        <td style="text-align:right;font-size:11px;color:#e2e8f0;font-weight:500;">${curr!=null?curr.toLocaleString():'-'}</td>
+        <td style="text-align:right;font-size:11px;color:var(--text);font-weight:500;">${curr!=null?curr.toLocaleString():'-'}</td>
         <td class="growth-cell ${gFmt.cls}">${gFmt.text}</td>
       </tr>`;
     });
@@ -1044,7 +1191,7 @@ const cmpMonths = ['1월','2월','3월','4월','5월','6월','7월','8월','9월
 const cmpMonths26 = ['1월','2월','3월','4월','5월','6월','7월','8월']; // 26년 데이터 있는 월 (전년 비교 기준)
 const cmpMonthsLine = cmpMonths.slice(0,12);   // 월별 추이: 25년은 12개월, 26년은 데이터가 있는 월만(나머지 공란)
 const cmpRegions = ['서울','경기','인천','부산','충북','경남','충남','강원','대전','대구','전남광주시'];
-const cmpPalette = ['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#84cc16','#f97316','#a78bfa','#f43f5e'];
+const cmpPalette = palette.slice(0,11);
 
 let cmpActive = new Set(cmpRegions);
 let cmpChartLine, cmpChartGrowth, cmpChartBar, cmpChartYoy;
@@ -1076,12 +1223,12 @@ function buildCmpSummary(){
       <div class="summary-card neutral">
         <div class="s-label">${yr}년 ${cmpLabel(cmpIdx())} 누적</div>
         <div class="s-val" style="font-size:16px;">${tot.toLocaleString()}</div>
-        <div class="s-sub" style="color:#64748b;">월평균 ${Math.round(tot/Math.max(1,cmpIdx().length)).toLocaleString()}</div>
+        <div class="s-sub" style="color:var(--text-sub);">월평균 ${Math.round(tot/Math.max(1,cmpIdx().length)).toLocaleString()}</div>
       </div>
       <div class="summary-card neutral">
         <div class="s-label">${yr}년 최고 / 최저 월</div>
         <div class="s-val" style="font-size:16px;">${cmpMonths[cmpIdx()[hi]]} / ${cmpMonths[cmpIdx()[lo]]}</div>
-        <div class="s-sub" style="color:#64748b;">${monthly[hi].toLocaleString()} / ${monthly[lo].toLocaleString()}</div>
+        <div class="s-sub" style="color:var(--text-sub);">${monthly[hi].toLocaleString()} / ${monthly[lo].toLocaleString()}</div>
       </div>`;
     return;
   }
@@ -1114,7 +1261,7 @@ function buildCmpSummary(){
     <div class="summary-card ${avgYoy>=0?'up':'down'}">
       <div class="s-label">월평균 전년비</div>
       <div class="s-val" style="font-size:16px;">${avgYoy>=0?'+':''}${avgYoy.toFixed(1)}%</div>
-      <div class="s-sub" style="color:#64748b;">최강: ${bestMonth.mi!=null?cmpMonths[bestMonth.mi]:'-'} (${bestMonth.val!=null?(bestMonth.val>=0?'+':'')+bestMonth.val.toFixed(1)+'%':'-'})</div>
+      <div class="s-sub" style="color:var(--text-sub);">최강: ${bestMonth.mi!=null?cmpMonths[bestMonth.mi]:'-'} (${bestMonth.val!=null?(bestMonth.val>=0?'+':'')+bestMonth.val.toFixed(1)+'%':'-'})</div>
     </div>`;
 }
 
@@ -1129,8 +1276,8 @@ const cmpPointLabelPlugin = {
         const v=ds.data[i]; if(v==null) return;
         const above = ds._yr===26 || !cmpBoth();
         ctx.save();
-        ctx.fillStyle = ds._yr===26 ? '#f8fafc' : '#94a3b8';
-        ctx.font = (ds._yr===26?'bold ':'')+'9px -apple-system,sans-serif';
+        ctx.fillStyle = ds._yr===26 ? TC.text : TC.sub;
+        ctx.font = (ds._yr===26?'bold ':'')+'9px "Noto Sans KR",sans-serif';
         ctx.textAlign='center'; ctx.textBaseline=above?'bottom':'top';
         ctx.fillText(v.toLocaleString(), pt.x, above?pt.y-8:pt.y+9);
         ctx.restore();
@@ -1155,7 +1302,7 @@ function buildCmpLineChart(){
       pointRadius: 5,
       pointStyle: 'circle',
       pointBackgroundColor: col,
-      pointBorderColor: '#1a1f2e',
+      pointBorderColor: TC.surf,
       pointBorderWidth: 1.5,
       tension: 0.4,
       fill: single,
@@ -1171,7 +1318,7 @@ function buildCmpLineChart(){
       borderDash: cmpBoth()?[7,5]:undefined,
       pointRadius: 4.5,
       pointStyle: 'rectRot',
-      pointBackgroundColor: '#1a1f2e',
+      pointBackgroundColor: TC.surf,
       pointBorderColor: col,
       pointBorderWidth: 1.8,
       tension: 0.4,
@@ -1197,18 +1344,18 @@ function buildCmpLineChart(){
         }
       },
       scales:{
-        x:{grid:{color:'#1e2330'},ticks:{font:{size:9}}},
-        y:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxTicksLimit:5}}
+        x:{grid:{},ticks:{font:{size:9}}},
+        y:{grid:{},ticks:{font:{size:9},maxTicksLimit:5}}
       }
     },
     plugins:[cmpPointLabelPlugin]
   });
 
-  const K26='<svg width="26" height="10" style="vertical-align:middle"><line x1="0" y1="5" x2="26" y2="5" stroke="#e2e8f0" stroke-width="3.5"/><circle cx="13" cy="5" r="4" fill="#e2e8f0"/></svg>';
-  const K25='<svg width="26" height="10" style="vertical-align:middle"><line x1="0" y1="5" x2="26" y2="5" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/><rect x="9.5" y="1.5" width="7" height="7" transform="rotate(45 13 5)" fill="#1a1f2e" stroke="#e2e8f0" stroke-width="1.6"/></svg>';
+  const K26='<svg width="26" height="10" style="vertical-align:middle"><line x1="0" y1="5" x2="26" y2="5" stroke="currentColor" stroke-width="3.5"/><circle cx="13" cy="5" r="4" fill="currentColor"/></svg>';
+  const K25='<svg width="26" height="10" style="vertical-align:middle"><line x1="0" y1="5" x2="26" y2="5" stroke="currentColor" stroke-width="2" stroke-dasharray="6,4"/><rect x="9.5" y="1.5" width="7" height="7" transform="rotate(45 13 5)" style="fill:var(--surface-solid)" stroke="currentColor" stroke-width="1.6"/></svg>';
   document.getElementById('cmpLineSubtitle').innerHTML = cmpBoth()
-    ? `<span style="color:#e2e8f0;font-weight:600;">${K26} 26년 (굵은 실선 · ●)</span> &nbsp; <span style="color:#94a3b8;">${K25} 25년 동월 (점선 · ◇)</span>`
-    : (cmpYears.has(26)?`<span style="color:#e2e8f0;font-weight:600;">${K26} 26년 월별 매출</span>`:`<span style="color:#94a3b8;">${K25} 25년 월별 매출</span>`);
+    ? `<span style="color:var(--text);font-weight:600;">${K26} 26년 (굵은 실선 · ●)</span> &nbsp; <span style="color:var(--text-sub);">${K25} 25년 동월 (점선 · ◇)</span>`
+    : (cmpYears.has(26)?`<span style="color:var(--text);font-weight:600;">${K26} 26년 월별 매출</span>`:`<span style="color:var(--text-sub);">${K25} 25년 월별 매출</span>`);
   document.getElementById('cmpBasisNote').style.display = (cmpYears.has(26)&&cmpLineIdx().includes(8))?'block':'none';
   // Legend
   const lg = document.getElementById('cmpLineLegend');
@@ -1216,10 +1363,10 @@ function buildCmpLineChart(){
   regs.forEach((r,i) => {
     const col = cmpPalette[cmpRegions.indexOf(r)%cmpPalette.length];
     const item = document.createElement('div');
-    item.style.cssText = 'display:flex;align-items:center;gap:4px;font-size:9px;color:#94a3b8;';
+    item.style.cssText = 'display:flex;align-items:center;gap:4px;font-size:9px;color:var(--text-sub);';
     const s26=`<svg width="20" height="10"><line x1="0" y1="5" x2="20" y2="5" stroke="${col}" stroke-width="3.5"/><circle cx="10" cy="5" r="3.5" fill="${col}"/></svg>`;
-    const s25=`<svg width="20" height="10"><line x1="0" y1="5" x2="20" y2="5" stroke="${col}" stroke-opacity="0.65" stroke-width="2" ${cmpBoth()?'stroke-dasharray="5,3"':''}/><rect x="6.5" y="2.5" width="6" height="6" transform="rotate(45 9.5 5.5)" fill="#1a1f2e" stroke="${col}" stroke-width="1.5"/></svg>`;
-    item.innerHTML = `<span style="font-weight:600;color:#cbd5e1;">${r}</span>`+(cmpYears.has(26)?`${s26}<span>26</span>`:'')+(cmpYears.has(25)?`${s25}<span>25</span>`:'');
+    const s25=`<svg width="20" height="10"><line x1="0" y1="5" x2="20" y2="5" stroke="${col}" stroke-opacity="0.65" stroke-width="2" ${cmpBoth()?'stroke-dasharray="5,3"':''}/><rect x="6.5" y="2.5" width="6" height="6" transform="rotate(45 9.5 5.5)" style="fill:var(--surface-solid)" stroke="${col}" stroke-width="1.5"/></svg>`;
+    item.innerHTML = `<span style="font-weight:600;color:var(--text);">${r}</span>`+(cmpYears.has(26)?`${s26}<span>26</span>`:'')+(cmpYears.has(25)?`${s25}<span>25</span>`:'');
     lg.appendChild(item);
   });
 }
@@ -1236,8 +1383,8 @@ const cmpValPlugin = {
         const val = ds.data[i]; if(val==null) return;
         const isPos = val>=0;
         ctx.save();
-        ctx.fillStyle = isPos?'#ef4444':'#3b82f6';
-        ctx.font = 'bold 8.5px -apple-system,sans-serif';
+        ctx.fillStyle = isPos?TC.up:TC.down;
+        ctx.font = 'bold 8.5px "Noto Sans KR",sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = isPos?'bottom':'top';
         ctx.fillText((isPos?'+':'')+val.toFixed(1)+'%', bar.x, isPos?bar.y-2:bar.y+2);
@@ -1261,7 +1408,7 @@ function buildCmpGrowthChart(){
 
   const overallYoy = yoyByMonth.filter(v=>v!=null);
   const refVal = overallYoy.length ? cmpAvg(overallYoy) : 0;
-  const refColor = refVal>=0 ? '#ef4444' : '#3b82f6';
+  const refColor = refVal>=0 ? TC.up : TC.down;
 
   if(cmpChartGrowth) cmpChartGrowth.destroy();
   if(cmpMulti()){
@@ -1276,12 +1423,12 @@ function buildCmpGrowthChart(){
       options:{
         responsive:true, maintainAspectRatio:true,
         plugins:{
-          legend:{labels:{color:'#94a3b8',font:{size:10},boxWidth:12,padding:8}},
+          legend:{labels:{font:{size:10},boxWidth:12,padding:8}},
           tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y!=null?(c.parsed.y>=0?'+':'')+c.parsed.y.toFixed(1)+'%':'-'}`},titleFont:{size:11},bodyFont:{size:10},padding:8}
         },
         scales:{
-          x:{grid:{color:'#1e2330'},ticks:{font:{size:9}}},
-          y:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxTicksLimit:5,callback:v=>(Number.isInteger(v)?v.toFixed(0):v.toFixed(1))+'%'}}
+          x:{grid:{},ticks:{font:{size:9}}},
+          y:{grid:{},ticks:{font:{size:9},maxTicksLimit:5,callback:v=>(Number.isInteger(v)?v.toFixed(0):v.toFixed(1))+'%'}}
         }
       }
     });
@@ -1295,8 +1442,8 @@ function buildCmpGrowthChart(){
         {
           label:'전년 동월 대비(%)',
           data: yoyByMonth,
-          backgroundColor: yoyByMonth.map(v=>v==null?'transparent':v>=0?'#ef444488':'#3b82f688'),
-          borderColor: yoyByMonth.map(v=>v==null?'transparent':v>=0?'#ef4444':'#3b82f6'),
+          backgroundColor: yoyByMonth.map(v=>v==null?'transparent':v>=0?TC.up+'88':TC.down+'88'),
+          borderColor: yoyByMonth.map(v=>v==null?'transparent':v>=0?TC.up:TC.down),
           borderWidth:1, borderRadius:4, _showVal:true,
         },
         {
@@ -1311,7 +1458,7 @@ function buildCmpGrowthChart(){
       responsive:true, maintainAspectRatio:true,
       layout:{padding:{top:22}},
       plugins:{
-        legend:{display:true,labels:{color:'#94a3b8',font:{size:10},filter:item=>item.datasetIndex===1,
+        legend:{display:true,labels:{font:{size:10},filter:item=>item.datasetIndex===1,
           generateLabels:chart=>{
             const ds=chart.data.datasets[1]; if(!ds) return [];
             return [{text:ds.label,strokeStyle:refColor,fillStyle:'transparent',lineWidth:2,lineDash:[6,4],datasetIndex:1}];
@@ -1320,8 +1467,8 @@ function buildCmpGrowthChart(){
         tooltip:{filter:item=>item.datasetIndex===0,titleFont:{size:11},bodyFont:{size:10},padding:8}
       },
       scales:{
-        x:{grid:{color:'#1e2330'},ticks:{font:{size:9}}},
-        y:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxTicksLimit:5,callback:v=>(Number.isInteger(v)?v.toFixed(0):v.toFixed(1))+'%'}}
+        x:{grid:{},ticks:{font:{size:9}}},
+        y:{grid:{},ticks:{font:{size:9},maxTicksLimit:5,callback:v=>(Number.isInteger(v)?v.toFixed(0):v.toFixed(1))+'%'}}
       }
     },
     plugins:[cmpValPlugin]
@@ -1341,16 +1488,16 @@ function buildCmpYoyChart(){
     type:'bar',
     data:{ labels:rows.map(x=>x.r), datasets:[{
       label:`${cmpLabel(cmpIdx())} 누적 전년비(%)`, data:rows.map(x=>x.v),
-      backgroundColor:rows.map(x=>x.v>=0?'#ef444488':'#3b82f688'),
-      borderColor:rows.map(x=>x.v>=0?'#ef4444':'#3b82f6'),
+      backgroundColor:rows.map(x=>x.v>=0?TC.up+'88':TC.down+'88'),
+      borderColor:rows.map(x=>x.v>=0?TC.up:TC.down),
       borderWidth:1, borderRadius:4, _showVal:true }] },
     options:{
       responsive:true, maintainAspectRatio:true, layout:{padding:{top:22}},
       plugins:{ legend:{display:false},
         tooltip:{callbacks:{label:c=>`${c.parsed.y>=0?'+':''}${c.parsed.y.toFixed(1)}%`},titleFont:{size:11},bodyFont:{size:10},padding:8} },
       scales:{
-        x:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxRotation:0}},
-        y:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxTicksLimit:5,callback:v=>(Number.isInteger(v)?v.toFixed(0):v.toFixed(1))+'%'}}
+        x:{grid:{},ticks:{font:{size:9},maxRotation:0}},
+        y:{grid:{},ticks:{font:{size:9},maxTicksLimit:5,callback:v=>(Number.isInteger(v)?v.toFixed(0):v.toFixed(1))+'%'}}
       }
     },
     plugins:[cmpValPlugin]
@@ -1365,7 +1512,7 @@ function buildCmpBarChart(){
   const cum26 = regs.map(r => cmpHasCmp(r)?cmpSel8(data26[r]).filter(v=>v!=null).reduce((a,b)=>a+b,0):null);
   const keepDs = d => cmpYears.has(d._yr);
   const hatch = (col)=>{ const c=document.createElement('canvas'); c.width=c.height=8; const x=c.getContext('2d');
-    x.fillStyle='#1a1f2e'; x.fillRect(0,0,8,8); x.strokeStyle=col; x.lineWidth=1.6;
+    x.fillStyle=TC.surf; x.fillRect(0,0,8,8); x.strokeStyle=col; x.lineWidth=1.6;
     x.beginPath(); x.moveTo(-2,8); x.lineTo(8,-2); x.moveTo(0,10); x.lineTo(10,0); x.stroke(); return x.createPattern(c,'repeat'); };
 
   if(cmpChartBar) cmpChartBar.destroy();
@@ -1377,8 +1524,8 @@ function buildCmpBarChart(){
         {
           _yr:25, label:`25년 ${cmpLabel(cmpIdx())} 누적`,
           data: cum25,
-          backgroundColor: hatch('#94a3b8'),
-          borderColor: '#94a3b8',
+          backgroundColor: hatch(TC.sub),
+          borderColor: TC.sub,
           borderDash:[4,3],
           borderWidth:1.5, borderRadius:4,
         },
@@ -1395,7 +1542,7 @@ function buildCmpBarChart(){
       responsive:true, maintainAspectRatio:true,
       layout:{padding:{top:10}},
       plugins:{
-        legend:{labels:{color:'#94a3b8',font:{size:10},padding:10}},
+        legend:{labels:{font:{size:10},padding:10}},
         tooltip:{
           callbacks:{
             afterDatasetLabel: ctx => {
@@ -1412,8 +1559,8 @@ function buildCmpBarChart(){
         }
       },
       scales:{
-        x:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxRotation:0}},
-        y:{grid:{color:'#1e2330'},ticks:{font:{size:9},maxTicksLimit:5}}
+        x:{grid:{},ticks:{font:{size:9},maxRotation:0}},
+        y:{grid:{},ticks:{font:{size:9},maxTicksLimit:5}}
       }
     }
   });
@@ -1423,33 +1570,33 @@ function buildCmpTable(){
   const tbl = document.getElementById('cmpTable');
   const regs = cmpActive.size===cmpRegions.length ? cmpRegions : [...cmpActive];
   const both=cmpBoth(), y25=cmpYears.has(25), y26=cmpYears.has(26);
-  const th = (t)=>`<th style="padding:5px 8px;text-align:right;font-size:9px;color:#475569;font-weight:600;">${t}</th>`;
-  let html = `<thead><tr style="border-bottom:1px solid #1e2330;">
-    <th style="padding:5px 8px;text-align:left;font-size:9px;color:#475569;font-weight:600;">지역</th>
+  const th = (t)=>`<th style="padding:5px 8px;text-align:right;font-size:9px;color:var(--text-sub);font-weight:600;">${t}</th>`;
+  let html = `<thead><tr style="border-bottom:1px solid var(--line);">
+    <th style="padding:5px 8px;text-align:left;font-size:9px;color:var(--text-sub);font-weight:600;">지역</th>
     ${y25?th('25년 평균'):''}${y26?th('26년 평균'):''}${both?th('전년비'):''}
   </tr></thead><tbody>`;
   const a25=r=>Math.round(cmpAvg(cmpSel8(data25[r])));
   const a26=r=>Math.round(cmpAvg(cmpSel8(data26[r]).filter(v=>v!=null)));
   regs.forEach(r => {
     if(!cmpHasCmp(r)){
-      html += `<tr style="border-bottom:0.5px solid #1e233060;"><td style="padding:5px 8px;text-align:left;color:#cbd5e1;font-weight:500;">${r}</td>${y25?'<td></td>':''}${y26?'<td></td>':''}${both?'<td></td>':''}</tr>`;
+      html += `<tr style="border-bottom:0.5px solid var(--line);"><td style="padding:5px 8px;text-align:left;color:var(--text);font-weight:500;">${r}</td>${y25?'<td></td>':''}${y26?'<td></td>':''}${both?'<td></td>':''}</tr>`;
       return;
     }
     const yoy = ((a26(r)-a25(r))/a25(r)*100).toFixed(1), pos=parseFloat(yoy)>=0;
-    html += `<tr style="border-bottom:0.5px solid #1e233060;">
-      <td style="padding:5px 8px;text-align:left;color:#cbd5e1;font-weight:500;">${r}</td>
-      ${y25?`<td style="padding:5px 8px;text-align:right;color:${both?'#64748b':'#e2e8f0'};">${a25(r).toLocaleString()}</td>`:''}
-      ${y26?`<td style="padding:5px 8px;text-align:right;color:#e2e8f0;font-weight:500;">${a26(r).toLocaleString()}</td>`:''}
+    html += `<tr style="border-bottom:0.5px solid var(--line);">
+      <td style="padding:5px 8px;text-align:left;color:var(--text);font-weight:500;">${r}</td>
+      ${y25?`<td style="padding:5px 8px;text-align:right;color:${both?'var(--text-sub)':'var(--text)'};">${a25(r).toLocaleString()}</td>`:''}
+      ${y26?`<td style="padding:5px 8px;text-align:right;color:var(--text);font-weight:500;">${a26(r).toLocaleString()}</td>`:''}
       ${both?`<td style="padding:5px 8px;text-align:right;font-size:10px;font-weight:600;" class="${pos?'growth-pos':'growth-neg'}">${pos?'+':''}${yoy}%</td>`:''}
     </tr>`;
   });
   const aggR = cmpAgg(regs);
   const tot25 = aggR.reduce((s,r)=>s+a25(r),0), tot26 = aggR.reduce((s,r)=>s+a26(r),0);
   const totYoy = ((tot26-tot25)/tot25*100).toFixed(1), totPos = parseFloat(totYoy)>=0;
-  html += `<tr style="border-top:1px solid #1e2330;background:#0c0f1a;">
-    <td style="padding:6px 8px;text-align:left;color:#94a3b8;font-weight:700;font-size:10px;">합계</td>
-    ${y25?`<td style="padding:6px 8px;text-align:right;color:${both?'#64748b':'#f8fafc'};font-weight:700;">${tot25.toLocaleString()}</td>`:''}
-    ${y26?`<td style="padding:6px 8px;text-align:right;color:#f8fafc;font-weight:700;">${tot26.toLocaleString()}</td>`:''}
+  html += `<tr style="border-top:1px solid var(--line);background:var(--surface);">
+    <td style="padding:6px 8px;text-align:left;color:var(--text-sub);font-weight:700;font-size:10px;">합계</td>
+    ${y25?`<td style="padding:6px 8px;text-align:right;color:${both?'var(--text-sub)':'var(--text)'};font-weight:700;">${tot25.toLocaleString()}</td>`:''}
+    ${y26?`<td style="padding:6px 8px;text-align:right;color:var(--text);font-weight:700;">${tot26.toLocaleString()}</td>`:''}
     ${both?`<td style="padding:6px 8px;text-align:right;font-size:10px;font-weight:700;" class="${totPos?'growth-pos':'growth-neg'}">${totPos?'+':''}${totYoy}%</td>`:''}
   </tr></tbody>`;
   tbl.innerHTML = html;
